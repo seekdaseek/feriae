@@ -17,3 +17,9 @@
 - /api/weekend: 1,141 modelled positions $8.77M debt; public payload has 0 base58 strings of 32+ chars.
 - Scheduler snapshots every 15 min Fri 20:00 UTC -> Mon 15:00 UTC; first (Dec 5 key) snapshot taken at start, so TODAY's 14:30 UTC open is a free dry run of the reconciliation.
 - Observations: Kamino reserve price bands change between reads (SPYx 515-858 earlier, 539-924 now); reserve priceTs is last reserve refresh (age ~2,000 s premarket), not Scope's own timestamp.
+
+## 2026-12-07 UI + aggregate redefinition
+- Dropped P90/expected labels. Aggregate now: typical weekend (median of 19), worst weekend of 19, "N of 19 weekends with a crossing"; coverage = modelled debt vs all xStock-collateral debt (9,418,928 total, 8,730,746 modelled = 93%; not modelled: cbBTC $389k (not an xStock), HOODx $312k (no track record)).
+- Storage v2 (snaps2/recon2). Reserve refresh time and oracle price band labelled as read from chain; Kamino changes bands over time.
+- UI (web/): Check (address/wallet-standard connect, price strip, per-position odds N of 19, repay/top-up for 90% survival, build+simulate modal, signAndSend), This weekend, Track record. Verified in Chrome: renders, typical-borrower flow, weekend and record tabs, no console errors. Wallet signing UNTESTED (no wallet in this browser). Telegram alerts NOT built.
+- Local git repo committed as seekdaseek (noreply), no remote, nothing pushed.
