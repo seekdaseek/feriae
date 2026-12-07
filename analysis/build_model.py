@@ -35,6 +35,8 @@ m=dict(version=1,built=__import__('datetime').datetime.utcnow().isoformat()+'Z',
   tail400=dict(n=len(tail),dir_hit=sum(1 for r in tail if r['wk_bps']*r['stale_bps']>0),capture=sum(r['wk_bps']*r['stale_bps'] for r in tail)/sum(r['stale_bps']**2 for r in tail),median_capture=st.median(r['wk_bps']/r['stale_bps'] for r in tail)),
   worst=sorted([dict(sym=r['sym'],weekend=r['weekend'],stale=round(r['stale_bps']),wk=round(r['wk_bps']),resid=round(r['resid_bps'])) for r in o if abs(r['stale_bps'])>=50 and (r['wk_bps']*r['stale_bps']<=0 or r['wk_bps']/r['stale_bps']<0.5)],key=lambda r:-abs(r['stale']))[:12],
   weekend_rows=[dict(weekend=w,monday=[s for s in scen if s['weekend']==w][0]['monday'],**{k:v for k,v in (lambda rs:dict(med_stale=st.median(abs(r['stale_bps']) for r in rs),med_resid=st.median(abs(r['resid_bps']) for r in rs),n=len(rs)))([r for r in o if r['weekend']==w]).items()}) for w in weekends])
-import os; os.makedirs('../server/data',exist_ok=True)
+import os
+if os.path.exists('root_cause.json'): m['root_cause']=json.load(open('root_cause.json'))
+os.makedirs('../server/data',exist_ok=True)
 json.dump(m,open('../server/data/model.json','w'),indent=1)
 print('gamma',round(gamma,3),'se',round(se,3),'n',len(o),'weekends',len(weekends),'scale',{k:round(v) for k,v in scale.items()})

@@ -70,7 +70,8 @@ export async function snapshot(rpc, ctxs, store, { persist = true } = {}) {
   };
   if (persist && store) {
     store.addSnap({ ts, weekendKey: wk, closed, body });
-    if (closed) store.putBlob(wk, ts, oracleNow, modelled.map((p) => ({ deposits: p.deposits.map(({ sym, valueUsd, liqThr }) => ({ sym, valueUsd, liqThr })), borrows: p.borrows.map(({ sym, valueUsd, bf }) => ({ sym, valueUsd, bf })) })));
+    const cutoff = mondayOpenUtc(wk) - 9 * 3600_000; // Monday 00:30 ET: the model is calibrated to the Sunday-night price
+    if (closed && (ts < cutoff || !store.getBlob(wk))) store.putBlob(wk, ts, oracleNow, modelled.map((p) => ({ deposits: p.deposits.map(({ sym, valueUsd, liqThr }) => ({ sym, valueUsd, liqThr })), borrows: p.borrows.map(({ sym, valueUsd, bf }) => ({ sym, valueUsd, bf })) })));
   }
   return { ts, weekendKey: wk, closed, ...body, table, demo, totalWithDebt: totalXPositions };
 }
@@ -79,7 +80,7 @@ export async function snapshot(rpc, ctxs, store, { persist = true } = {}) {
 export async function reconcile(rpc, ctxs, store, key) {
   const open = mondayOpenUtc(key);
   const blob = store.getBlob(key);
-  const snap = store.lastSnapBefore(key, open);
+  const snap = store.lastSnapBefore(key, blob?.ts ?? open);
   if (!blob || !snap) return { ok: false, note: 'no pre-open snapshot stored' };
   const factors = {}, oracleAfter = {};
   for (const ctx of Object.values(ctxs)) for (const r of Object.values(ctx.reserves)) if (blob.oracle[r.sym] && !STABLES.has(r.sym)) { factors[r.sym] = r.oracle / blob.oracle[r.sym]; oracleAfter[r.sym] = r.oracle; }
@@ -92,7 +93,7 @@ export async function reconcile(rpc, ctxs, store, key) {
     perSymbol[sym] = { oracleBefore: p.oracle, weekendDex: p.dex, predictedMonday: model.scale_bps[sym] ? predicted : null, oracleAfter: oracleAfter[sym], tracked: !!model.scale_bps[sym] };
   }
   const body = { snapTs: snap.ts, predicted: { medianDebt: snap.agg.medianDebt, worstDebt: snap.agg.worstDebt, medianCount: snap.agg.medianCount, worstCount: snap.agg.worstCount, weekendsWithCrossing: snap.agg.weekendsWithCrossing, n: snap.agg.n },
-    actual: { debt: real.debt, count: real.count }, perSymbol, note: `Kamino oracle read ${Math.round((Date.now() - open) / 60000)} min after the open (the oracle may lag the true open)` };
+    actual: { debt: real.debt, count: real.count }, perSymbol, note: `${blob.ts < open - 9 * 3600_000 ? 'Predictions from the Sunday-night snapshot.' : 'Predictions from a Monday-premarket snapshot (the model is calibrated to Sunday night, so this one is conservative).'} Kamino oracle read ${Math.round((Date.now() - open) / 60000)} min after the open (the oracle may lag the true open)` };
   store.putRecon(key, Date.now(), body);
   return { ok: true, body };
 }

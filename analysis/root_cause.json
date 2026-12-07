@@ -1,0 +1,144 @@
+{
+ "stale_hypothesis": {
+  "rule": "active = DEX price changed within 15 min of Sunday night and at least 100 price changes over the weekend",
+  "active": {
+   "n": 116,
+   "median": 0.416,
+   "pooled": 0.313
+  },
+  "stale": {
+   "n": 107,
+   "median": 0.44,
+   "pooled": 0.444
+  },
+  "median_age_min": 10.0,
+  "median_changes": 171,
+  "verdict": "rejected: active and stale prices capture about the same"
+ },
+ "basis": {
+  "raw": {
+   "n": 223,
+   "median": 0.426,
+   "pooled": 0.34
+  },
+  "verdict": "removing each token's Friday premium/discount changes the median by about 2 points"
+ },
+ "timing": [
+  {
+   "slot": "Sun 23:55 (current)",
+   "median_miss_bps": 85,
+   "n": 223,
+   "gap0": {
+    "n": 223,
+    "median": 44,
+    "pooled": 34,
+    "dir": 71
+   },
+   "gap50": {
+    "n": 155,
+    "median": 41,
+    "pooled": 34,
+    "dir": 75
+   },
+   "gap200": {
+    "n": 64,
+    "median": 43,
+    "pooled": 33,
+    "dir": 86
+   }
+  },
+  {
+   "slot": "Mon 04:00",
+   "median_miss_bps": 85,
+   "n": 211,
+   "gap0": {
+    "n": 211,
+    "median": 53,
+    "pooled": 41,
+    "dir": 75
+   },
+   "gap50": {
+    "n": 146,
+    "median": 49,
+    "pooled": 41,
+    "dir": 82
+   },
+   "gap200": {
+    "n": 61,
+    "median": 50,
+    "pooled": 40,
+    "dir": 92
+   }
+  },
+  {
+   "slot": "Mon 07:00",
+   "median_miss_bps": 77,
+   "n": 211,
+   "gap0": {
+    "n": 211,
+    "median": 64,
+    "pooled": 51,
+    "dir": 81
+   },
+   "gap50": {
+    "n": 146,
+    "median": 59,
+    "pooled": 51,
+    "dir": 88
+   },
+   "gap200": {
+    "n": 61,
+    "median": 59,
+    "pooled": 50,
+    "dir": 97
+   }
+  },
+  {
+   "slot": "Mon 09:00",
+   "median_miss_bps": 65,
+   "n": 211,
+   "gap0": {
+    "n": 211,
+    "median": 70,
+    "pooled": 53,
+    "dir": 84
+   },
+   "gap50": {
+    "n": 146,
+    "median": 68,
+    "pooled": 52,
+    "dir": 92
+   },
+   "gap200": {
+    "n": 61,
+    "median": 68,
+    "pooled": 51,
+    "dir": 100
+   }
+  },
+  {
+   "slot": "Mon 09:25",
+   "median_miss_bps": 65,
+   "n": 211,
+   "gap0": {
+    "n": 211,
+    "median": 78,
+    "pooled": 89,
+    "dir": 83
+   },
+   "gap50": {
+    "n": 146,
+    "median": 76,
+    "pooled": 89,
+    "dir": 90
+   },
+   "gap200": {
+    "n": 61,
+    "median": 77,
+    "pooled": 89,
+    "dir": 100
+   }
+  }
+ ],
+ "verdict": "Most of the gap is timing: the stock news that moves Monday arrives Sunday night and in Monday premarket, after our Sunday-night price. Measured at 09:25 ET the weekend price captures a pooled 89% (median 78%)."
+}

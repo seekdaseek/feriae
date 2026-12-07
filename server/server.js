@@ -94,7 +94,7 @@ const routes = {
         worstWeekend: { label: `worst weekend of ${agg.n}`, debtUsd: round(agg.worstDebt, 0), positions: agg.worstCount },
         weekendsWithCrossing: { label: `${agg.weekendsWithCrossing} of ${agg.n} weekends have at least one position crossing`, count: agg.weekendsWithCrossing, of: agg.n },
         alreadyBelow1: agg.already,
-        definition: 'Debt of positions whose health would fall below 1.0 at the replayed Monday-open price. Liquidators close a part of a position at a time, so this is debt at risk, not debt liquidated.',
+        definition: 'Calibrated to the Sunday-night price: read later on Monday morning the weekend price has already absorbed more of the move, so these figures are conservative then. Debt of positions whose health would fall below 1.0 at the replayed Monday-open price. Liquidators close a part of a position at a time, so this is debt at risk, not debt liquidated.',
       },
       coverage: { totalXStockCollateralDebtUsd: round(coverage.totalXDebt, 0), totalPositions: coverage.totalXPositions, modelledDebtUsd: round(coverage.modelledDebt, 0), modelledPositions: coverage.modelledPositions,
         modelledShare: coverage.totalXDebt ? round(coverage.modelledDebt / coverage.totalXDebt, 3) : null,

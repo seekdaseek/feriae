@@ -142,6 +142,12 @@ function recoBlock(r) {
 }
 
 // ---------- Track record
+function rootCause(m, t) {
+  const r = m.root_cause; if (!r) return '';
+  const h = r.stale_hypothesis, tm = Object.fromEntries(r.timing.map((x) => [x.slot, x.gap0]));
+  const p = (x) => Math.round(x * 100);
+  return `Why not 92%? Binance Research reports a median 92% capture for bStocks on Binance over seven weekends. Over all ${m.n_weekends} weekends and every symbol here (${m.all_cases.n} cases) our median capture is ${p(m.all_cases.median_capture)}% (pooled ${p(m.all_cases.pooled_capture)}%); the ${p(t.capture)}% above is only the ${t.n} cases where Monday opened 4% or more away. We tested stale DEX prices first: ${h.active.n} weekends with an actively trading Sunday-night price capture a median ${p(h.active.median)}% (pooled ${p(h.active.pooled)}%) and ${h.stale.n} with a stale one ${p(h.stale.median)}% (pooled ${p(h.stale.pooled)}%), so staleness does not explain it. Removing each token's Friday premium or discount changes the median by about 2 points. What explains most of it is timing: much of Monday's move arrives after Sunday night, in Monday premarket. The same DEX price read later captures more: median ${tm['Sun 23:55 (current)'].median}% and pooled ${tm['Sun 23:55 (current)'].pooled}% at Sunday 23:55 ET, ${tm['Mon 04:00'].median}% and ${tm['Mon 04:00'].pooled}% at Monday 04:00, ${tm['Mon 07:00'].median}% and ${tm['Mon 07:00'].pooled}% at 07:00, ${tm['Mon 09:25'].median}% and ${tm['Mon 09:25'].pooled}% at 09:25 ET, five minutes before the open (Monday slots exclude the holiday weekend). At 09:25 the pooled figure is close to Binance's 92%; the median stays lower at ${tm['Mon 09:25'].median}%, and we cannot say whether that last difference is venue, sample or method. Our odds use the Sunday-night price, the one a borrower can still act on. `;
+}
 async function loadRecord() {
   const el = $('#rec'); el.innerHTML = '<p class="muted">Loading…</p>';
   try {
@@ -158,7 +164,7 @@ async function loadRecord() {
       ${m.weekend_rows.map((w) => `<tr><td>${esc(w.weekend)}</td><td>${esc(w.monday)}</td><td>${Math.round(w.med_stale)} bps</td><td>${Math.round(w.med_resid)} bps</td></tr>`).join('')}</table></div></div>
     <div class="card"><b>The weekends that went wrong</b><div class="scroll"><table><tr><th>xStock</th><th>Weekend</th><th>Weekend showed</th><th>Monday gap</th></tr>
       ${m.worst.map((w) => `<tr><td>${esc(w.sym)}</td><td>${esc(w.weekend)}</td><td>${bps(w.wk)}</td><td>${bps(w.stale)}</td></tr>`).join('')}</table></div></div>
-    <p class="muted fine">${esc(m.note)} Binance Research reports that bStocks weekend prices captured a median 92% of the Monday move across seven weekends on Binance. Over all ${m.n_weekends} weekends and every symbol here (${m.all_cases.n} cases) the median capture is ${Math.round(m.all_cases.median_capture * 100)}% (pooled ${Math.round(m.all_cases.pooled_capture * 100)}%); the ${t.capture ? Math.round(t.capture * 100) : ''}% above is only the ${t.n} cases where Monday opened 4% or more away, the large gaps that matter most for liquidations. The two sets of numbers do not match: theirs is a different venue and sample, and ours is lower even across all weekends. Method: ${esc(m.method)}. Across the same ${t.n} cases the median of the per-case capture ratios is ${Math.round(t.median_capture * 100)}% (the median, not the pooled figure above). Continuation estimate: Monday moves a further ${Math.round(m.gamma * 100)}% (±${Math.round(m.gamma_se * 100)}%) of the weekend move. ${ATTR}</p>`;
+    <p class="muted fine">${esc(m.note)} ${rootCause(m, t)} Method: ${esc(m.method)}. Across the same ${t.n} cases the median of the per-case capture ratios is ${Math.round(t.median_capture * 100)}% (the median, not the pooled figure above). Continuation estimate: Monday moves a further ${Math.round(m.gamma * 100)}% (±${Math.round(m.gamma_se * 100)}%) of the weekend move. ${ATTR}</p>`;
   } catch (e) { el.innerHTML = `<p class="bad">${esc(e.message)}</p>`; }
 }
 show((location.hash || '#check').slice(1) in { check: 1, weekend: 1, record: 1 } ? location.hash.slice(1) || 'check' : 'check');
