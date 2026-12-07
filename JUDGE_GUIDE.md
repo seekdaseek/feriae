@@ -12,6 +12,7 @@ Live: https://feriae.ochinimus.app. No number on the site is typed by hand: each
 | Repay / top-up for 90% survival | `solveRepay`, `solveTopUp` | Smallest amount so that at least 90% of the replayed outcomes stay above health 1.0; bisection, tested. |
 | Aggregate: typical weekend, worst weekend, "N of 19 weekends with a crossing", coverage | `/api/weekend` | Aggregates only, no wallet anywhere (a test scans the payload for address-length strings). Coverage = modelled debt over all xStock-collateral debt, with cbBTC and HOODx named as not modelled. |
 | Oracle price band and reserve refresh time | `/api/weekend` `prices[]` | `priceBand` is the heuristic band in the Kamino reserve config, read live; `reserveRefreshAgeSec` is the time since the reserve last refreshed its price. The page labels both. |
+| "What the Dec 5–6 weekend showed" (TSLAx −11.2%, NVDAx −5.8% after flat weekends) | `/api/model` `worst` rows for 2026-12-05 | `jq '.[]\|select(.weekend=="2026-12-05" and (.sym=="TSLAx" or .sym=="NVDAx"))\|{sym,wk_bps,stale_bps}' analysis/weekends.json`: wk −17 / +23 bps, gap −1,119 / −582 bps. |
 | Dec 5-6 reconciliation | `LOG.md` section "step 2" and `/api/weekend` `reconciliations` | Kamino-side: predicted worst $1,968 (1 position), actual $0. Per symbol: Sunday-night price vs Monday open in the log. |
 | Prices carry "Data by CoinGecko" | every price payload | Test "every price payload carries the CoinGecko attribution". |
 
@@ -21,7 +22,7 @@ Live: https://feriae.ochinimus.app. No number on the site is typed by hand: each
 2. Paste any Solana wallet that has a Kamino xStocks borrow, or tap "Connect wallet". The position cards show odds, and the repay or top-up amount when the odds are above 0.
 3. Tap a build button: the transaction is built by the Kamino SDK and simulated on mainnet; you see the result before anything is signed. Signing with a wallet has not been tested with a real signature.
 4. This weekend tab: the aggregate and its coverage. Track record: the accuracy tables, the capture-by-time chart, the weekends that went wrong.
-5. Telegram: message @feriaebot a Kamino obligation address (not a wallet). `/status`, `/privacy`, `/stop`. Send logs from the end-to-end test are in `docs/proof/`.
+5. Telegram: the Check tab has a "Get the Friday and Monday alert" line linking to https://t.me/feriaebot. Message @feriaebot a Kamino obligation address (not a wallet). `/status`, `/privacy`, `/stop`. Send logs from the end-to-end test are in `docs/proof/`.
 
 ## Verify a Kamino position yourself
 

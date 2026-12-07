@@ -12,6 +12,10 @@ It is odds from a replay, not a forecast. Monday's open can differ from the week
 
 Screenshots were taken on Monday Dec 7 after the open (market open), so the weekend tab shows a quiet aggregate. They are retaken on the Dec 12-13 weekend.
 
+## What the Dec 5-6 weekend showed
+
+The weekend price was flat for TSLAx (-0.2%) and NVDAx (+0.2%). On Monday TSLAx opened -11.2% and NVDAx -5.8% from Friday's close. Monday's news arrives after the weekend, and the weekend price cannot see it. That is why feriae shows the spread of 20 real weekends rather than a forecast: a quiet weekend does not mean a quiet Monday. (Numbers: `analysis/weekends.json`, rows for 2026-12-05; the page shows them on the Track record tab.)
+
 ## What it does
 
 - **Check.** Paste a wallet address or connect one (Wallet Standard). Shows each xStocks borrow position: health at the Kamino oracle, health at the live weekend DEX price, odds of liquidation at Monday's open with the sample size next to them, and the repay or top-up amount for a 90% survival share. "Show a typical borrower" shows an anonymised, rounded median position, read only.

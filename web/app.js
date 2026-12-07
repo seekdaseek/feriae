@@ -165,7 +165,10 @@ async function loadRecord() {
   const el = $('#rec'); el.innerHTML = '<p class="muted">Loading…</p>';
   try {
     const m = await api('/api/model'), t = m.tail400;
+    const lesson = (() => { const g = (s) => m.worst.find((w) => w.weekend === '2026-12-05' && w.sym === s); const T = g('TSLAx'), N = g('NVDAx'); if (!T || !N) return ''; const pc = (b) => (b / 100).toFixed(1).replace('-', '−') + '%', mv = (b) => (b >= 0 ? '+' : '−') + (Math.abs(b) / 100).toFixed(1) + '%';
+      return `<div class="card"><b>What the Dec 5–6 weekend showed</b><p>The weekend price was flat for TSLAx (${mv(T.wk)}) and NVDAx (${mv(N.wk)}). On Monday TSLAx opened ${pc(T.stale)} and NVDAx ${pc(N.stale)} from Friday's close. Monday's news arrives after the weekend, and the weekend price cannot see it.</p><p class="muted">That is why feriae shows the spread of ${m.n_weekends} real weekends, not a forecast: a quiet weekend does not mean a quiet Monday.</p></div>`; })();
     el.innerHTML = `
+    ${lesson}
     <div class="card"><b>How well the weekend price predicted Monday</b>
       <p>Monday opens 4% or more from Friday's close: the weekend price pointed the right way ${t.dir_hit} of ${t.n} times, but covered only ${Math.round(t.capture * 100)}% of the gap.</p>
       <p class="muted">The percentage is the weekend move (Friday close to Sunday-night DEX price) divided by the Monday gap (Friday close to Monday open), pooled over those ${t.n} cases (${Math.round(t.capture * 100)}%). So a borrower who watches the weekend price sees the direction, but not the size, of what Monday does.</p>
@@ -182,3 +185,4 @@ async function loadRecord() {
   } catch (e) { el.innerHTML = `<p class="bad">${esc(e.message)}</p>`; }
 }
 show((location.hash || '#check').slice(1) in { check: 1, weekend: 1, record: 1 } ? location.hash.slice(1) || 'check' : 'check');
+
