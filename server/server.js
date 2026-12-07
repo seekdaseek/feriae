@@ -4,7 +4,7 @@ import path from 'node:path';
 import { makeRpc } from './lib/kamino.js';
 import { loadAll, snapshot, reconcile, model, ATTRIBUTION, priceTable } from './lib/live.js';
 import { userPositions } from './lib/kamino.js';
-import { health, scenarios, liquidationOdds, solveRepay, solveTopUp, modelStatus, STABLES } from './lib/model.js';
+import { health, scenarios, calibrated, liquidationOdds, solveRepay, solveTopUp, modelStatus, STABLES } from './lib/model.js';
 import { buildAction } from './lib/tx.js';
 import { openStore } from './lib/store.js';
 import { marketClosed, weekendKey, mondayOpenUtc } from './lib/calendar.js';
@@ -74,7 +74,8 @@ export function describe(pos, table, scen, extra = {}) {
 async function tableAndScen() {
   const c = await ctxFresh();
   const { prices } = await priceTable(c);
-  return { c, table: prices, scen: scenarios(model, modelPrices(prices)) };
+  const now = Date.now(), cal = calibrated(model, now, mondayOpenUtc(weekendKey(now)));
+  return { c, table: prices, scen: scenarios(cal, modelPrices(prices)), calibration: cal.calibration };
 }
 
 const routes = {
@@ -89,12 +90,13 @@ const routes = {
     return [200, {
       now: state.ts, closed: marketClosed(), weekendKey: key, mondayOpenUtc: new Date(open).toISOString(),
       aggregate: {
+        calibration: state.calibration,
         n: agg.n, basis: `${agg.n} historical weekends`, positions: agg.modelled, modelledDebtUsd: round(agg.debtModelled, 0),
         typicalWeekend: { label: `typical weekend (median of ${agg.n})`, debtUsd: round(agg.medianDebt, 0), positions: round(agg.medianCount, 1) },
         worstWeekend: { label: `worst weekend of ${agg.n}`, debtUsd: round(agg.worstDebt, 0), positions: agg.worstCount },
         weekendsWithCrossing: { label: `${agg.weekendsWithCrossing} of ${agg.n} weekends have at least one position crossing`, count: agg.weekendsWithCrossing, of: agg.n },
         alreadyBelow1: agg.already,
-        definition: 'Calibrated to the Sunday-night price: read later on Monday morning the weekend price has already absorbed more of the move, so these figures are conservative then. Debt of positions whose health would fall below 1.0 at the replayed Monday-open price. Liquidators close a part of a position at a time, so this is debt at risk, not debt liquidated.',
+        definition: 'The model is refitted for the clock time of the read (Sunday 23:55, Monday 04:00, 07:00 and 09:25 ET; the nearest one is used and named above), because the weekend price absorbs more of the Monday move as the open approaches. Debt of positions whose health would fall below 1.0 at the replayed Monday-open price. Liquidators close a part of a position at a time, so this is debt at risk, not debt liquidated.',
       },
       coverage: { totalXStockCollateralDebtUsd: round(coverage.totalXDebt, 0), totalPositions: coverage.totalXPositions, modelledDebtUsd: round(coverage.modelledDebt, 0), modelledPositions: coverage.modelledPositions,
         modelledShare: coverage.totalXDebt ? round(coverage.modelledDebt / coverage.totalXDebt, 3) : null,
@@ -108,19 +110,19 @@ const routes = {
   'GET /api/check': async (req, url) => {
     const a = url.searchParams.get('address') || '';
     if (!B58.test(a)) return [400, { error: 'enter a Solana wallet address' }];
-    const { c, table, scen } = await tableAndScen();
+    const { c, table, scen, calibration } = await tableAndScen();
     const out = [];
     for (const [k, ctx] of Object.entries(c)) {
       for (const { pos } of await userPositions(rpc, ctx, a)) out.push({ market: k, obligation: pos.obligation, deposits: pos.deposits.map(({ sym, valueUsd, units }) => ({ sym, valueUsd: round(valueUsd), units: round(units, 6) })), borrows: pos.borrows.map(({ sym, valueUsd, units }) => ({ sym, valueUsd: round(valueUsd), units: round(units, 6) })), ...describe(pos, table, scen) });
     }
-    return [200, { address: a, marketClosed: marketClosed(), positions: out, prices: Object.values(table).map((p) => ({ sym: p.sym, oracle: round(p.oracle, 2), weekendDex: round(p.dex, 2), weekendMoveBps: round(p.wkBps, 0), tracked: p.tracked })), sample: { weekends: model.n_weekends }, attribution: ATTRIBUTION }];
+    return [200, { address: a, marketClosed: marketClosed(), positions: out, prices: Object.values(table).map((p) => ({ sym: p.sym, oracle: round(p.oracle, 2), weekendDex: round(p.dex, 2), weekendMoveBps: round(p.wkBps, 0), tracked: p.tracked })), sample: { weekends: model.n_weekends }, calibration, attribution: ATTRIBUTION }];
   },
   'POST /api/demo': async (req, url, body) => {
     if (!state) await refreshState(false);
     if (!state.demo) return [404, { error: 'no sample yet' }];
-    const { table, scen } = await tableAndScen();
+    const { table, scen, calibration } = await tableAndScen();
     // read-only: a typical borrower, no wallet behind it
-    return [200, { ...describe(state.demo, table, scen, { demo: true }), deposits: state.demo.deposits, borrows: state.demo.borrows, sample: state.demo.sample, attribution: ATTRIBUTION }];
+    return [200, { ...describe(state.demo, table, scen, { demo: true }), deposits: state.demo.deposits, borrows: state.demo.borrows, sample: state.demo.sample, calibration, attribution: ATTRIBUTION }];
   },
   'POST /api/build': async (req, url, body) => {
     const { owner, obligation, action, sym, usd } = body;

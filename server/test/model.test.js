@@ -95,3 +95,18 @@ test('solvers return zero when the position already survives', () => {
   const safe = { deposits: [{ sym: 'TSLAx', valueUsd: 1000, liqThr: 0.65 }], borrows: [{ sym: 'USDC', valueUsd: 300, bf: 1 }] };
   assert.equal(solveRepay(safe, scen).usd, 0); assert.equal(solveTopUp(safe, scen).usd, 0);
 });
+
+import { calibrated as _cal } from '../lib/model.js';
+test('time-of-read calibration picks the fit nearest to the read time', () => {
+  const mk = (id, mins, g) => ({ id, label: id, mins_before_open: mins, gamma: g, gamma_se: 0.1, n_weekends: 19, scenarios: [] });
+  const model = { gamma: 9, scenarios: [], n_weekends: 20, calibrations: [mk('sun', 575, 0.2), mk('m4', 330, 0.3), mk('m7', 150, 0.4), mk('m925', 5, 0.5)] };
+  const open = Date.UTC(2026, 11, 7, 14, 30);
+  const at = (minsBefore) => _cal(model, open - minsBefore * 60000, open).calibration.id;
+  assert.equal(at(3000), 'sun');   // Friday night
+  assert.equal(at(575), 'sun');
+  assert.equal(at(400), 'm4');
+  assert.equal(at(200), 'm7');
+  assert.equal(at(60), 'm925');
+  assert.equal(at(-30), 'm925');   // after the open
+  assert.equal(_cal(model, open - 150 * 60000, open).gamma, 0.4);
+});

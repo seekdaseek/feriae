@@ -48,13 +48,14 @@ $('#connect').onclick = async () => {
 $('#addr').onsubmit = (e) => { e.preventDefault(); runCheck($('#address').value.trim()); };
 $('#demo').onclick = async () => {
   $('#positions').innerHTML = '<p class="muted">Loading…</p>';
-  try { const d = await api('/api/demo', { method: 'POST', body: '{}' }); $('#prices').innerHTML = ''; $('#positions').innerHTML = `<p class="muted">A typical borrower from the public sample (${d.sample} positions, rounded, no wallet behind it). Read only.</p>` + posCard({ ...d, market: 'xstocks' }, true); }
+  try { const d = await api('/api/demo', { method: 'POST', body: '{}' }); window.__cal = d.calibration; $('#prices').innerHTML = ''; $('#positions').innerHTML = `<p class="muted">A typical borrower from the public sample (${d.sample} positions, rounded, no wallet behind it). Read only.</p>` + posCard({ ...d, market: 'xstocks' }, true); }
   catch (e) { $('#positions').innerHTML = `<p class="bad">${esc(e.message)}</p>`; }
 };
 async function runCheck(addr) {
   $('#positions').innerHTML = '<p class="muted">Reading Kamino…</p>'; $('#prices').innerHTML = '';
   try {
     const d = await api('/api/check?address=' + encodeURIComponent(addr));
+    window.__cal = d.calibration;
     $('#prices').innerHTML = priceStrip(d.prices, d.marketClosed);
     window.__positions = d.positions; window.__addr = addr;
     $('#positions').innerHTML = d.positions.length ? d.positions.map((p, i) => posCard(p, false, i)).join('') : '<div class="card">No Kamino xStocks borrowing found for this wallet.</div>';
@@ -67,7 +68,7 @@ function priceStrip(prices, closed) {
 const hcls = (h) => (h == null ? '' : h < 1 ? 'bad' : h < 1.15 ? 'warn' : 'ok');
 function posCard(p, demo, i) {
   const o = p.odds;
-  const odds = o ? `<div class="odds ${o.p > 0.1 ? 'bad' : o.p > 0 ? 'warn' : 'ok'}">${o.hit} of ${o.n} past weekends' outcomes would have liquidated this position</div><div class="muted">Sample size: ${o.n} weekends. At the live weekend price, replaying how Monday's open differed from the weekend price.</div>`
+  const odds = o ? `<div class="odds ${o.p > 0.1 ? 'bad' : o.p > 0 ? 'warn' : 'ok'}">${o.hit} of ${o.n} past weekends' outcomes would have liquidated this position</div><div class="muted">Sample size: ${o.n} weekends. At the live weekend price, replaying how Monday's open differed from the weekend price.${window.__cal ? ` <b>Odds ${esc(window.__cal.label)}.</b>` : ''}</div>`
     : p.modelled === false ? `<div class="odds warn">No probability: ${p.untracked.map((u) => esc(u.sym)).join(', ') || 'asset'} has no track record yet</div>${p.untracked.map((u) => `<div class="muted">${esc(u.sym)} weekend price: ${usd(u.weekendPrice)}. No track record yet.</div>`).join('')}` : '';
   const acts = (!demo && o && p.repay && p.topUp && (p.repay.usd > 0 || p.topUp.usd > 0))
     ? `<div class="muted" style="margin-top:8px">${esc(p.target)}</div><div class="act">
@@ -125,7 +126,7 @@ async function loadWeekend() {
         <div class="stat"><b>${usd(a.worstWeekend.debtUsd)}</b><span>${esc(a.worstWeekend.label)} (${a.worstWeekend.positions} positions)</span></div>
         <div class="stat"><b>${a.weekendsWithCrossing.count} of ${a.weekendsWithCrossing.of}</b><span>weekends with at least one position crossing</span></div>
         <div class="stat"><b>${a.alreadyBelow1}</b><span>positions already below 1.0 at the oracle price</span></div></div>
-      <p class="muted fine">${esc(a.definition)}</p>${spark}</div>
+      <p class="muted fine"><b>${a.calibration ? 'Odds ' + esc(a.calibration.label) + '.' : ''}</b> ${esc(a.definition)}</p>${spark}</div>
     <div class="card"><b>Coverage</b>
       <p>Modelled: <b>${usd(c.modelledDebtUsd)}</b> of <b>${usd(c.totalXStockCollateralDebtUsd)}</b> debt backed by xStocks (${Math.round((c.modelledShare ?? 0) * 100)}%, ${c.modelledPositions} of ${c.totalPositions} positions).</p>
       ${c.notModelled.length ? `<p>Not modelled: ${c.notModelled.map((n) => `<b>${esc(n.sym)}</b> ${usd(n.debtUsd)} (${esc(n.reason)})`).join(', ')}.</p>` : ''}</div>
@@ -137,7 +138,7 @@ async function loadWeekend() {
 }
 function recoBlock(r) {
   const p = r.predicted, a = r.actual;
-  return `<p><b>Weekend of ${esc(r.weekendKey)}</b>: predicted typical ${usd(p.medianDebt)}, worst ${usd(p.worstDebt)}, ${p.weekendsWithCrossing} of ${p.n} weekends with a crossing. Actual at the open: ${usd(a.debt)} (${a.count} positions). <span class="muted">${esc(r.note)}</span></p>
+  return `<p><b>Weekend of ${esc(r.weekendKey)}</b>: predicted typical ${usd(p.medianDebt)}, worst ${usd(p.worstDebt)}, ${p.weekendsWithCrossing} of ${p.n} weekends with a crossing. Actual at the open: ${usd(a.debt)} (${a.count} positions). <span class="muted">${esc(r.note)}</span></p>${r.predictedSundayNight ? `<p class="muted fine">From the Sunday-night read: typical ${usd(r.predictedSundayNight.medianDebt)}, worst ${usd(r.predictedSundayNight.worstDebt)}, ${r.predictedSundayNight.weekendsWithCrossing} of ${r.predictedSundayNight.n} weekends with a crossing.</p>` : ''}
   <div class="scroll"><table><tr><th>xStock</th><th>Oracle before</th><th>Weekend DEX</th><th>Expected Monday</th><th>Oracle after</th></tr>${Object.entries(r.perSymbol).map(([s, x]) => `<tr><td>${esc(s)}</td><td>${usd(x.oracleBefore)}</td><td>${usd(x.weekendDex)}</td><td>${x.tracked ? usd(x.predictedMonday) : '<span class="muted">no track record yet</span>'}</td><td>${usd(x.oracleAfter)}</td></tr>`).join('')}</table></div>`;
 }
 
@@ -148,6 +149,18 @@ function rootCause(m, t) {
   const p = (x) => Math.round(x * 100);
   return `Why not 92%? Binance Research reports a median 92% capture for bStocks on Binance over seven weekends. Over all ${m.n_weekends} weekends and every symbol here (${m.all_cases.n} cases) our median capture is ${p(m.all_cases.median_capture)}% (pooled ${p(m.all_cases.pooled_capture)}%); the ${p(t.capture)}% above is only the ${t.n} cases where Monday opened 4% or more away. We tested stale DEX prices first: ${h.active.n} weekends with an actively trading Sunday-night price capture a median ${p(h.active.median)}% (pooled ${p(h.active.pooled)}%) and ${h.stale.n} with a stale one ${p(h.stale.median)}% (pooled ${p(h.stale.pooled)}%), so staleness does not explain it. Removing each token's Friday premium or discount changes the median by about 2 points. What explains most of it is timing: much of Monday's move arrives after Sunday night, in Monday premarket. The same DEX price read later captures more: median ${tm['Sun 23:55 (current)'].median}% and pooled ${tm['Sun 23:55 (current)'].pooled}% at Sunday 23:55 ET, ${tm['Mon 04:00'].median}% and ${tm['Mon 04:00'].pooled}% at Monday 04:00, ${tm['Mon 07:00'].median}% and ${tm['Mon 07:00'].pooled}% at 07:00, ${tm['Mon 09:25'].median}% and ${tm['Mon 09:25'].pooled}% at 09:25 ET, five minutes before the open (Monday slots exclude the holiday weekend). At 09:25 the pooled figure is close to Binance's 92%; the median stays lower at ${tm['Mon 09:25'].median}%, and we cannot say whether that last difference is venue, sample or method. Our odds use the Sunday-night price, the one a borrower can still act on. `;
 }
+function captureChart(m) {
+  const want = ['Sun 23:55 (current)', 'Mon 04:00', 'Mon 07:00', 'Mon 09:25'], rows = want.map((w) => (m.capture_by_time || []).find((x) => x.slot === w)).filter(Boolean);
+  if (rows.length < 4) return '';
+  const lab = ['Sun 23:55', 'Mon 04:00', 'Mon 07:00', 'Mon 09:25'], W = 320, H = 150, bw = 44, gap = 28, x0 = 24, base = 120, sc = 100 / 100;
+  const y = (v) => base - v * sc;
+  const bars = rows.map((r, i) => { const v = r.gap0.pooled, x = x0 + i * (bw + gap); return `<rect x="${x}" y="${y(v)}" width="${bw}" height="${v * sc}" fill="#7cc4ff"/><text x="${x + bw / 2}" y="${y(v) - 4}" text-anchor="middle" font-size="11" fill="currentColor">${v}%</text><text x="${x + bw / 2}" y="${base + 14}" text-anchor="middle" font-size="10" fill="currentColor">${lab[i]}</text>`; }).join('');
+  const bin = y(92);
+  const nM = rows[1].gap0.n, nS = rows[0].gap0.n;
+  return `<div class="card"><b>How much of Monday's move the DEX price had already shown, by time of read</b>
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:420px" role="img" aria-label="Share of the Monday gap captured by the DEX price, by time of read (ET)">${bars}<line x1="${x0 - 6}" x2="${W - 6}" y1="${bin}" y2="${bin}" stroke="#ffb454" stroke-dasharray="4 3"/><text x="${x0}" y="${bin - 3}" text-anchor="start" font-size="10" fill="#ffb454">Binance Research: 92% (median)</text></svg>
+    <p class="muted fine">Pooled share of the Monday-open gap (Friday close to Monday open) that the Solana DEX price had covered when read at each clock time (ET), n = ${nM} cases for the Monday reads (${nS} for Sunday 23:55; holiday weekends are left out of the Monday reads), ${m.n_weekends} weekends in all. Odds are calibrated for the read time nearest to when you look. Caveat: Binance's 92% is a median for bStocks on Binance over seven weekends, a different venue, sample and statistic; our median at 09:25 is ${rows[3].gap0.median}%. ${ATTR}</p></div>`;
+}
 async function loadRecord() {
   const el = $('#rec'); el.innerHTML = '<p class="muted">Loading…</p>';
   try {
@@ -157,6 +170,7 @@ async function loadRecord() {
       <p>Monday opens 4% or more from Friday's close: the weekend price pointed the right way ${t.dir_hit} of ${t.n} times, but covered only ${Math.round(t.capture * 100)}% of the gap.</p>
       <p class="muted">The percentage is the weekend move (Friday close to Sunday-night DEX price) divided by the Monday gap (Friday close to Monday open), pooled over those ${t.n} cases (${Math.round(t.capture * 100)}%). So a borrower who watches the weekend price sees the direction, but not the size, of what Monday does.</p>
       </div>
+    ${captureChart(m)}
     <div class="card"><b>By symbol</b><div class="scroll"><table><tr><th>xStock</th><th>Weekends</th><th>Median Friday-close gap</th><th>Median miss of weekend price</th><th>Captured</th><th>Direction right</th><th>Bad weekends</th></tr>
       ${Object.entries(m.table).map(([s, r]) => `<tr><td>${esc(s)}</td><td>${r.n}</td><td>${Math.round(r.med_stale)} bps</td><td>${Math.round(r.med_resid)} bps</td><td>${Math.round(r.pooled_capture * 100)}%</td><td>${r.dir_hit}/${r.dir_n}</td><td>${r.bad}/${r.big_n}</td></tr>`).join('')}</table></div>
       <p class="muted fine">Gap = Monday open vs Friday close. Miss = Monday open vs the Sunday-night DEX price. Bad weekend = gap of 50 bps or more where the weekend price pointed the wrong way or captured under half. HOODx has no record yet.</p></div>

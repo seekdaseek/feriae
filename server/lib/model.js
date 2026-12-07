@@ -44,6 +44,20 @@ export function scenarios(model, prices) {
   return out;
 }
 
+/**
+ * Time-of-read calibration: the model was fitted four times, with the weekend DEX price read at
+ * Sunday 23:55, Monday 04:00, 07:00 and 09:25 ET. Pick the fit whose read time is nearest to now
+ * (measured in minutes before the Monday open) and return a model view that scenarios() can use.
+ */
+export function calibrated(model, nowMs, openMs) {
+  const cals = model.calibrations;
+  if (!cals?.length) return { ...model, calibration: { id: 'sun2355', label: 'calibrated for a Sunday 23:55 read', n_weekends: model.n_weekends } };
+  const m = (openMs - nowMs) / 60000;
+  const c = cals.reduce((a, b) => (Math.abs(b.mins_before_open - m) < Math.abs(a.mins_before_open - m) ? b : a));
+  return { ...model, gamma: c.gamma, gamma_se: c.gamma_se, scenarios: c.scenarios,
+    calibration: { id: c.id, label: `calibrated for a ${c.label} read (ET)`, n_weekends: c.n_weekends, gamma: c.gamma, median_miss_bps: c.median_miss_bps } };
+}
+
 export function liquidationOdds(pos, scen) {
   let hit = 0;
   const flags = scen.map((f) => { const l = health(pos, f) < 1; if (l) hit++; return l; });
