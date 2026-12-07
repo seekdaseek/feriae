@@ -46,3 +46,12 @@
 - Premarket refresh: the positions blob is now rewritten on every snapshot while the market is closed, up to the open (was: frozen after Mon 00:30 ET). The scheduler already snapshots every 15 min Fri 20:00 UTC to Mon 15:00 UTC. Reconcile uses the last snapshot before the open with its own calibration's gamma and also records the Sunday-night prediction when it differs.
 - Track record: bar chart of pooled capture by read time (31 / 38 / 52 / 88%), n = 223 Monday cases (235 Sunday), with the Binance 92% line and its venue/sample/statistic caveat.
 - Slip: a stray apostrophe in a server.js string crashed the new build on the VPS for a few minutes (PM2 listed it online until the import failed); fixed, node --check run on every file before deploy from now on.
+
+## Dec 7 2026: Telegram alerts, deploy health check, docs (before his audit)
+- Bot @feriaebot (getMe ok, no webhook; token present, 46 chars, never printed). Long polling inside the feriae process; off when TG_BOT_TOKEN is empty. server/lib/alerts.js.
+- Subscribe = send an obligation address; validated with KaminoObligation.load against the xStocks and Sentora markets (checked: a real obligation validates, the treasury wallet address is rejected). Stored: chat_id, obligation, mode (risk|always), and two sent markers (fri_key, mon_key). /privacy says so; /stop deletes the row.
+- Alerts: Friday = first run when the market is closed and >= 20:00 UTC (that is 21:00 UTC in winter, since the close is 16:00 ET), Monday = from 07:00 ET (150 min before the open) until the open, once per weekend per kind. Subscribing mid-weekend sends the read immediately and counts it as that weekend's Friday alert. Repay/top-up amounts when odds > 0, or always in /always mode.
+- 8 new tests (20 total) incl. token never in transport errors, once-per-weekend sending, privacy text.
+- scripts/deploy.sh: node --check, tests, upload, pm2 delete+start+save, health check (pm2 online with 0 restarts, /api/health, live CoinGecko prices on every tracked symbol, 4 calibrations, still 0 restarts after 20 s). It would have caught today's apostrophe crash.
+- analysis/pegfilter.py holds the bad-row rule; analysis/test_filter.py is the known-bad-row test (|dev| 50M bps, alpaca-cached, boundary at 2000). weekends.py output unchanged (474,096 kept, 385 dropped, 235 cases).
+- README, JUDGE_GUIDE, CHECKLIST, docs/VIDEO.md, three screenshots (taken Monday market open; retake on Dec 12-13). Not yet: the end-to-end Telegram test on his chat (needs his /start and an address).

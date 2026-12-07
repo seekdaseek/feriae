@@ -2,6 +2,8 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { makeRpc } from './lib/kamino.js';
+import { createAlerts, telegram, poll } from './lib/alerts.js';
+import { obligationPosition } from './lib/kamino.js';
 import { loadAll, snapshot, reconcile, model, ATTRIBUTION, priceTable } from './lib/live.js';
 import { userPositions } from './lib/kamino.js';
 import { health, scenarios, calibrated, liquidationOdds, solveRepay, solveTopUp, modelStatus, STABLES } from './lib/model.js';
@@ -46,6 +48,15 @@ async function tick() {
   } catch (e) { console.error('tick', e.message); }
 }
 setInterval(tick, 60_000);
+
+// ---- Telegram alerts (long polling; off when TG_BOT_TOKEN is not set)
+let alerts = null;
+if (process.env.TG_BOT_TOKEN) {
+  const tg = telegram(process.env.TG_BOT_TOKEN);
+  alerts = createAlerts({ store, tg, context: () => tableAndScen(), loadPos: (c, a) => obligationPosition(rpc, c, a), describe, logFile: path.join(import.meta.dirname, 'data', 'tg-send.jsonl') });
+  poll(tg, alerts, store);
+  setInterval(() => alerts.runDue().catch((e) => console.error('alerts', e.message)), 60_000);
+}
 
 // ---- helpers
 const json = (res, code, obj) => { res.writeHead(code, { 'content-type': 'application/json', 'cache-control': 'no-store' }); res.end(JSON.stringify(obj, (k, v) => (typeof v === 'bigint' ? String(v) : v))); };

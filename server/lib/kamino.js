@@ -1,4 +1,4 @@
-import { KaminoMarket, getCurrentLedgerInstant } from '@kamino-finance/klend-sdk';
+import { KaminoMarket, KaminoObligation, getCurrentLedgerInstant } from '@kamino-finance/klend-sdk';
 import { createSolanaRpc, address } from '@solana/kit';
 
 export const MARKETS = {
@@ -55,4 +55,18 @@ export async function userPositions(rpc, ctx, owner) {
   const li = await getCurrentLedgerInstant(rpc);
   const obs = await ctx.market.getAllUserObligations(address(owner), li);
   return obs.map((o) => ({ ob: o, pos: toPosition(o, ctx.reserves, { keepAddress: true }) })).filter((x) => x.pos.deposits.length || x.pos.borrows.length);
+}
+
+/** Read one obligation by its own address, checked against the chain: null unless it is a live obligation of one of the loaded markets. */
+export async function obligationPosition(rpc, ctxs, obligationAddress) {
+  const li = await getCurrentLedgerInstant(rpc);
+  for (const [market, ctx] of Object.entries(ctxs)) {
+    let ob = null;
+    try { ob = await KaminoObligation.load(ctx.market, address(obligationAddress), li); } catch { ob = null; }
+    if (ob && String(ob.obligationAddress) === obligationAddress) {
+      const pos = toPosition(ob, ctx.reserves, { keepAddress: true });
+      if (pos.deposits.length || pos.borrows.length) return { market, pos };
+    }
+  }
+  return null;
 }

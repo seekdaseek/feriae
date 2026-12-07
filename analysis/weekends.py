@@ -6,8 +6,8 @@ from zoneinfo import ZoneInfo
 NY=ZoneInfo('America/New_York')
 DB=sys.argv[1] if len(sys.argv)>1 else '../pegwatch-copy.db'
 c=sqlite3.connect(DB)
-DEVMAX=2000
-rows=c.execute("select ts,symbol,onchain,ref,ref_source,session,dev_bps from ticks where ref_source!='alpaca-cached' and abs(dev_bps)<=? order by symbol,ts",(DEVMAX,)).fetchall()
+from pegfilter import keep_rows, DEVMAX
+rows=keep_rows(c)
 dropped=c.execute("select count(*) from ticks").fetchone()[0]-len(rows)
 by={}
 for r in rows: by.setdefault(r[1],[]).append(r)

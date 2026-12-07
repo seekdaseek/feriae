@@ -4,3 +4,4 @@ pegwatch-copy.db*
 server/data/feriae.db*
 .env
 *.env
+server/data/tg-send.jsonl
