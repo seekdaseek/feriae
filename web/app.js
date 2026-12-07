@@ -148,8 +148,8 @@ async function loadRecord() {
     const m = await api('/api/model'), t = m.tail400;
     el.innerHTML = `
     <div class="card"><b>How well the weekend price predicted Monday</b>
-      <p>In the ${t.n} weekend cases where Monday's open ended up at least 4% away from Friday's close, the weekend price had already moved the same way as Monday's open ${t.dir_hit} times, but it had covered only about a third (${Math.round(t.capture * 100)}%) of that Monday gap.</p>
-      <p class="muted">The percentage is the weekend move (Friday close to Sunday-night DEX price) divided by the Monday gap (Friday close to Monday open), pooled over those ${t.n} cases. So a borrower who watches the weekend price sees the direction, but not the size, of what Monday does.</p>
+      <p>Monday opens 4% or more from Friday's close: the weekend price pointed the right way ${t.dir_hit} of ${t.n} times, but covered only a third of the gap.</p>
+      <p class="muted">The percentage is the weekend move (Friday close to Sunday-night DEX price) divided by the Monday gap (Friday close to Monday open), pooled over those ${t.n} cases (${Math.round(t.capture * 100)}%). So a borrower who watches the weekend price sees the direction, but not the size, of what Monday does.</p>
       <p class="muted">Binance Research reports a median 92% capture for bStocks on Binance over seven weekends. xStocks on Solana DEX pools, over ${m.n_weekends} weekends here, behave differently.</p></div>
     <div class="card"><b>By symbol</b><div class="scroll"><table><tr><th>xStock</th><th>Weekends</th><th>Median Friday-close gap</th><th>Median miss of weekend price</th><th>Captured</th><th>Direction right</th><th>Bad weekends</th></tr>
       ${Object.entries(m.table).map(([s, r]) => `<tr><td>${esc(s)}</td><td>${r.n}</td><td>${Math.round(r.med_stale)} bps</td><td>${Math.round(r.med_resid)} bps</td><td>${Math.round(r.pooled_capture * 100)}%</td><td>${r.dir_hit}/${r.dir_n}</td><td>${r.bad}/${r.big_n}</td></tr>`).join('')}</table></div>
@@ -158,7 +158,7 @@ async function loadRecord() {
       ${m.weekend_rows.map((w) => `<tr><td>${esc(w.weekend)}</td><td>${esc(w.monday)}</td><td>${Math.round(w.med_stale)} bps</td><td>${Math.round(w.med_resid)} bps</td></tr>`).join('')}</table></div></div>
     <div class="card"><b>The weekends that went wrong</b><div class="scroll"><table><tr><th>xStock</th><th>Weekend</th><th>Weekend showed</th><th>Monday gap</th></tr>
       ${m.worst.map((w) => `<tr><td>${esc(w.sym)}</td><td>${esc(w.weekend)}</td><td>${bps(w.wk)}</td><td>${bps(w.stale)}</td></tr>`).join('')}</table></div></div>
-    <p class="muted fine">${esc(m.note)} Method: ${esc(m.method)}. Continuation estimate: Monday moves a further ${Math.round(m.gamma * 100)}% (±${Math.round(m.gamma_se * 100)}%) of the weekend move. ${ATTR}</p>`;
+    <p class="muted fine">${esc(m.note)} Method: ${esc(m.method)}. Across the same ${t.n} cases the median of the per-case capture ratios is ${Math.round(t.median_capture * 100)}% (the median, not the pooled figure above). Continuation estimate: Monday moves a further ${Math.round(m.gamma * 100)}% (±${Math.round(m.gamma_se * 100)}%) of the weekend move. ${ATTR}</p>`;
   } catch (e) { el.innerHTML = `<p class="bad">${esc(e.message)}</p>`; }
 }
 show((location.hash || '#check').slice(1) in { check: 1, weekend: 1, record: 1 } ? location.hash.slice(1) || 'check' : 'check');

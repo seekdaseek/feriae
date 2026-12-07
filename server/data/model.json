@@ -1,6 +1,6 @@
 {
  "version": 1,
- "built": "2026-12-07T09:32:08.682551Z",
+ "built": "2026-12-07T10:50:01.005122Z",
  "method": "pooled across symbols with per-symbol scale; joint weekend scenarios",
  "n_weekends": 19,
  "n_cases": 223,
@@ -529,7 +529,8 @@
  "tail400": {
   "n": 27,
   "dir_hit": 24,
-  "capture": 0.3288880316815422
+  "capture": 0.3288880316815422,
+  "median_capture": 0.42644628099173504
  },
  "worst": [
   {
