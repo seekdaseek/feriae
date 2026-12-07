@@ -90,6 +90,10 @@ python3 build_model.py   # reads weekends.json and ../pegwatch-copy.db (for the 
 - Wallet signing has not been tested with a real signature.
 - Telegram alerts store the chat id and obligation address only; the address is public on chain, the chat id is Telegram's.
 
+## Built during the hackathon
+
+feriae was started on Dec 7 2026 and everything in this repo (server, web app, model, alerts, tests, analysis scripts) was written then. The one older piece is the data source: pegwatch, our own 5-minute collector of xStock DEX prices against the stock reference, running since Jul 20 2026. It is not in this repo; its filtered weekend output (`analysis/weekends.json`) is.
+
 ## Attribution
 
 Data by CoinGecko. Built by seekdaseek.
