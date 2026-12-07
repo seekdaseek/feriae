@@ -1,0 +1,13 @@
+{
+  "name": "feriae-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "node server.js", "test": "node --test test/*.test.js" },
+  "dependencies": {
+    "@kamino-finance/klend-sdk": "14.0.1",
+    "@orca-so/whirlpools-client": "2.0.0",
+    "@solana/kit": "*",
+    "bn.js": "*"
+  }
+}

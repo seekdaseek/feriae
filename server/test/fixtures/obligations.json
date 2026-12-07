@@ -1,0 +1,1534 @@
+{
+ "recorded": "2026-12-07T09:34:04.371Z",
+ "market": "xstocks",
+ "positions": [
+  {
+   "deposits": [
+    {
+     "sym": "CRCLx",
+     "reserve": "57qagnQFuWw1seEqi6Z5JBvkm5xH5svdmq9dtqxG1rYy",
+     "mint": "XsueG8BtpquVJX9LVLLEGuViXUungE6WmK5YZ3p3bd1",
+     "valueUsd": 1363021.6855226818,
+     "units": 30519.96608873,
+     "liqThr": 0.4
+    },
+    {
+     "sym": "MSTRx",
+     "reserve": "Cwy2WJoswCMyfPtWTrmiaDLXC3phz3qwr1TaT4kaSAyD",
+     "mint": "XsP7xzNPvEHS1m6qfanPUGjNmdnmsLKEoNAnHjdxxyZ",
+     "valueUsd": 4588466.443940654,
+     "units": 71232.88743213,
+     "liqThr": 0.4
+    }
+   ],
+   "borrows": [
+    {
+     "sym": "USDC",
+     "reserve": "97zoywd8mPZsGTg8q1wdD2Wgkdrs2tqusp1Qqcxbyj7E",
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "valueUsd": 1856930.317371596,
+     "units": 1857208.8244069037,
+     "bf": 1
+    }
+   ],
+   "sdk": {
+    "limit": 2380595.251785334,
+    "debtBf": 1856930.317371596,
+    "debt": 1856930.317371596,
+    "dep": 5951488.1294633355
+   }
+  },
+  {
+   "deposits": [
+    {
+     "sym": "QQQx",
+     "reserve": "2jerdAXR8r2B6z3P7P6VgSiePQX7wqcpbEqdDbm8mgeB",
+     "mint": "Xs8S1uUs1zvS2p7iwtsG3b6fkhpvmwz4GYU3gWAmWHZ",
+     "valueUsd": 982564.5894973914,
+     "units": 1495.7426811249793,
+     "liqThr": 0.72
+    }
+   ],
+   "borrows": [
+    {
+     "sym": "USDC",
+     "reserve": "97zoywd8mPZsGTg8q1wdD2Wgkdrs2tqusp1Qqcxbyj7E",
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "valueUsd": 377732.7734164623,
+     "units": 377789.42671889305,
+     "bf": 1
+    }
+   ],
+   "sdk": {
+    "limit": 707446.5044381218,
+    "debtBf": 377732.7734164623,
+    "debt": 377732.7734164623,
+    "dep": 982564.5894973914
+   }
+  },
+  {
+   "deposits": [
+    {
+     "sym": "SPYx",
+     "reserve": "UvXjBuC7YZYaGB9Rn1PpBD1GySmjzunXgE8Zev9ua8d",
+     "mint": "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W",
+     "valueUsd": 544583.6814196223,
+     "units": 742.2806159706765,
+     "liqThr": 0.75
+    }
+   ],
+   "borrows": [
+    {
+     "sym": "USDC",
+     "reserve": "97zoywd8mPZsGTg8q1wdD2Wgkdrs2tqusp1Qqcxbyj7E",
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "valueUsd": 318901.055141296,
+     "units": 318948.884716048,
+     "bf": 1
+    }
+   ],
+   "sdk": {
+    "limit": 408437.7610647167,
+    "debtBf": 318901.055141296,
+    "debt": 318901.055141296,
+    "dep": 544583.6814196223
+   }
+  },
+  {
+   "deposits": [
+    {
+     "sym": "NVDAx",
+     "reserve": "7B66Az3tJhAo4bLkX8PzTixQ9ZGyHkkjxfVLhF26sP5q",
+     "mint": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+     "valueUsd": 650295.8662310563,
+     "units": 4674.142268512299,
+     "liqThr": 0.65
+    }
+   ],
+   "borrows": [
+    {
+     "sym": "USDC",
+     "reserve": "97zoywd8mPZsGTg8q1wdD2Wgkdrs2tqusp1Qqcxbyj7E",
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "valueUsd": 276308.1526527926,
+     "units": 276349.5940379145,
+     "bf": 1
+    }
+   ],
+   "sdk": {
+    "limit": 422692.3130501866,
+    "debtBf": 276308.1526527926,
+    "debt": 276308.1526527926,
+    "dep": 650295.8662310563
+   }
+  },
+  {
+   "deposits": [
+    {
+     "sym": "QQQx",
+     "reserve": "2jerdAXR8r2B6z3P7P6VgSiePQX7wqcpbEqdDbm8mgeB",
+     "mint": "Xs8S1uUs1zvS2p7iwtsG3b6fkhpvmwz4GYU3gWAmWHZ",
+     "valueUsd": 209944.3989416037,
+     "units": 319.59506938950227,
+     "liqThr": 0.72
+    },
+    {
+     "sym": "SPYx",
+     "reserve": "UvXjBuC7YZYaGB9Rn1PpBD1GySmjzunXgE8Zev9ua8d",
+     "mint": "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W",
+     "valueUsd": 107991.90242960815,
+     "units": 147.19555247475037,
+     "liqThr": 0.75
+    },
+    {
+     "sym": "MSTRx",
+     "reserve": "Cwy2WJoswCMyfPtWTrmiaDLXC3phz3qwr1TaT4kaSAyD",
+     "mint": "XsP7xzNPvEHS1m6qfanPUGjNmdnmsLKEoNAnHjdxxyZ",
+     "valueUsd": 6363.59279449335,
+     "units": 98.79054249,
+     "liqThr": 0.4
+    },
+    {
+     "sym": "CRCLx",
+     "reserve": "57qagnQFuWw1seEqi6Z5JBvkm5xH5svdmq9dtqxG1rYy",
+     "mint": "XsueG8BtpquVJX9LVLLEGuViXUungE6WmK5YZ3p3bd1",
+     "valueUsd": 7434.1729310772,
+     "units": 166.46155242,
+     "liqThr": 0.4
+    },
+    {
+     "sym": "AAPLx",
+     "reserve": "CKJbqakbPGyhziowm19LPYz636UszuezfkitmpRtcLSH",
+     "mint": "XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp",
+     "valueUsd": 8448.689773118896,
+     "units": 24.34010607,
+     "liqThr": 0.5
+    },
+    {
+     "sym": "HOODx",
+     "reserve": "4UBJu5Xp1aziV9frBQBhc1RnKrgXHAWHYejQytkYr8gq",
+     "mint": "XsvNBAYkrDRNhA7wPHQfX3ZUXZyZLdnCQDfHZ56bzpg",
+     "valueUsd": 164900.82880303424,
+     "units": 2387.27222299,
+     "liqThr": 0.4
+    }
+   ],
+   "borrows": [
+    {
+     "sym": "USDC",
+     "reserve": "97zoywd8mPZsGTg8q1wdD2Wgkdrs2tqusp1Qqcxbyj7E",
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "valueUsd": 194727.06153783694,
+     "units": 194756.2671876644,
+     "bf": 1
+    }
+   ],
+   "sdk": {
+    "limit": 307857.67675816215,
+    "debtBf": 194727.06153783694,
+    "debt": 194727.06153783694,
+    "dep": 505083.58567293553
+   }
+  },
+  {
+   "deposits": [
+    {
+     "sym": "AAPLx",
+     "reserve": "CKJbqakbPGyhziowm19LPYz636UszuezfkitmpRtcLSH",
+     "mint": "XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp",
+     "valueUsd": 10857.662909628143,
+     "units": 31.28019539,
+     "liqThr": 0.5
+    },
+    {
+     "sym": "GOOGLx",
+     "reserve": "4wg6rEkGgHaEuxMduP46C1xFZ24Lnp5YgdNkZAHxFzsN",
+     "mint": "XsCPL9dNWBMvFtTmwcCA5v3xWPSMEBCszbQdiLLq6aN",
+     "valueUsd": 272107.2418828165,
+     "units": 951.24992573,
+     "liqThr": 0.7
+    }
+   ],
+   "borrows": [
+    {
+     "sym": "USDC",
+     "reserve": "97zoywd8mPZsGTg8q1wdD2Wgkdrs2tqusp1Qqcxbyj7E",
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "valueUsd": 175536.69473376204,
+     "units": 175563.02216456583,
+     "bf": 1
+    }
+   ],
+   "sdk": {
+    "limit": 195903.90077278562,
+    "debtBf": 175536.69473376204,
+    "debt": 175536.69473376204,
+    "dep": 282964.90479244466
+   }
+  },
+  {
+   "deposits": [
+    {
+     "sym": "TSLAx",
+     "reserve": "5iTiczqgUegqA3PpoNpotizMbY9n1sRWr3oL6igKvWuf",
+     "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+     "valueUsd": 347400.6731331386,
+     "units": 845.9775310681568,
+     "liqThr": 0.65
+    },
+    {
+     "sym": "GOOGLx",
+     "reserve": "4wg6rEkGgHaEuxMduP46C1xFZ24Lnp5YgdNkZAHxFzsN",
+     "mint": "XsCPL9dNWBMvFtTmwcCA5v3xWPSMEBCszbQdiLLq6aN",
+     "valueUsd": 29915.250491641196,
+     "units": 104.57964886,
+     "liqThr": 0.7
+    },
+    {
+     "sym": "SPYx",
+     "reserve": "UvXjBuC7YZYaGB9Rn1PpBD1GySmjzunXgE8Zev9ua8d",
+     "mint": "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W",
+     "valueUsd": 7677.5198542319595,
+     "units": 10.464643655260762,
+     "liqThr": 0.75
+    }
+   ],
+   "borrows": [
+    {
+     "sym": "USDC",
+     "reserve": "97zoywd8mPZsGTg8q1wdD2Wgkdrs2tqusp1Qqcxbyj7E",
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "valueUsd": 168236.2776355123,
+     "units": 168261.51013157162,
+     "bf": 1
+    }
+   ],
+   "sdk": {
+    "limit": 252509.2527713629,
+    "debtBf": 168236.2776355123,
+    "debt": 168236.2776355123,
+    "dep": 384993.44347901177
+   }
+  },
+  {
+   "deposits": [
+    {
+     "sym": "QQQx",
+     "reserve": "2jerdAXR8r2B6z3P7P6VgSiePQX7wqcpbEqdDbm8mgeB",
+     "mint": "Xs8S1uUs1zvS2p7iwtsG3b6fkhpvmwz4GYU3gWAmWHZ",
+     "valueUsd": 212551.90209681634,
+     "units": 323.5644305919191,
+     "liqThr": 0.72
+    }
+   ],
+   "borrows": [
+    {
+     "sym": "USDC",
+     "reserve": "97zoywd8mPZsGTg8q1wdD2Wgkdrs2tqusp1Qqcxbyj7E",
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "valueUsd": 125470.54830476908,
+     "units": 125489.36669019793,
+     "bf": 1
+    }
+   ],
+   "sdk": {
+    "limit": 153037.36950970776,
+    "debtBf": 125470.54830476908,
+    "debt": 125470.54830476908,
+    "dep": 212551.90209681634
+   }
+  },
+  {
+   "deposits": [
+    {
+     "sym": "SPYx",
+     "reserve": "UvXjBuC7YZYaGB9Rn1PpBD1GySmjzunXgE8Zev9ua8d",
+     "mint": "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W",
+     "valueUsd": 151338.5638424592,
+     "units": 206.27809136010322,
+     "liqThr": 0.75
+    },
+    {
+     "sym": "QQQx",
+     "reserve": "2jerdAXR8r2B6z3P7P6VgSiePQX7wqcpbEqdDbm8mgeB",
+     "mint": "Xs8S1uUs1zvS2p7iwtsG3b6fkhpvmwz4GYU3gWAmWHZ",
+     "valueUsd": 31346.280739022914,
+     "units": 47.7179520787187,
+     "liqThr": 0.72
+    },
+    {
+     "sym": "GOOGLx",
+     "reserve": "4wg6rEkGgHaEuxMduP46C1xFZ24Lnp5YgdNkZAHxFzsN",
+     "mint": "XsCPL9dNWBMvFtTmwcCA5v3xWPSMEBCszbQdiLLq6aN",
+     "valueUsd": 19798.33427758598,
+     "units": 69.21228513,
+     "liqThr": 0.7
+    },
+    {
+     "sym": "cbBTC",
+     "reserve": "5AWpVYJvNASoUM8toSDQRcVyA9dvoUuFj5qNx9v32bjj",
+     "mint": "cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij",
+     "valueUsd": 18066.12880540261,
+     "units": 0.37394759,
+     "liqThr": 0.8
+    },
+    {
+     "sym": "TSLAx",
+     "reserve": "5iTiczqgUegqA3PpoNpotizMbY9n1sRWr3oL6igKvWuf",
+     "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+     "valueUsd": 10915.834874430244,
+     "units": 26.581845548350774,
+     "liqThr": 0.65
+    },
+    {
+     "sym": "AAPLx",
+     "reserve": "CKJbqakbPGyhziowm19LPYz636UszuezfkitmpRtcLSH",
+     "mint": "XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp",
+     "valueUsd": 14521.414626902488,
+     "units": 41.83521727,
+     "liqThr": 0.5
+    }
+   ],
+   "borrows": [
+    {
+     "sym": "USDC",
+     "reserve": "97zoywd8mPZsGTg8q1wdD2Wgkdrs2tqusp1Qqcxbyj7E",
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "valueUsd": 123790.83820702789,
+     "units": 123809.4046653515,
+     "bf": 1
+    }
+   ],
+   "sdk": {
+    "limit": 178740.9820344041,
+    "debtBf": 123790.83820702789,
+    "debt": 123790.83820702789,
+    "dep": 245986.55716580345
+   }
+  },
+  {
+   "deposits": [
+    {
+     "sym": "GOOGLx",
+     "reserve": "4wg6rEkGgHaEuxMduP46C1xFZ24Lnp5YgdNkZAHxFzsN",
+     "mint": "XsCPL9dNWBMvFtTmwcCA5v3xWPSMEBCszbQdiLLq6aN",
+     "valueUsd": 141773.53299066142,
+     "units": 495.62099779,
+     "liqThr": 0.7
+    },
+    {
+     "sym": "SPYx",
+     "reserve": "UvXjBuC7YZYaGB9Rn1PpBD1GySmjzunXgE8Zev9ua8d",
+     "mint": "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W",
+     "valueUsd": 88135.27752211875,
+     "units": 120.13049659755669,
+     "liqThr": 0.75
+    }
+   ],
+   "borrows": [
+    {
+     "sym": "USDC",
+     "reserve": "97zoywd8mPZsGTg8q1wdD2Wgkdrs2tqusp1Qqcxbyj7E",
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "valueUsd": 122541.922672017,
+     "units": 122560.30181487715,
+     "bf": 1
+    }
+   ],
+   "sdk": {
+    "limit": 165342.93123505206,
+    "debtBf": 122541.922672017,
+    "debt": 122541.922672017,
+    "dep": 229908.81051278018
+   }
+  },
+  {
+   "deposits": [
+    {
+     "sym": "GOOGLx",
+     "reserve": "4wg6rEkGgHaEuxMduP46C1xFZ24Lnp5YgdNkZAHxFzsN",
+     "mint": "XsCPL9dNWBMvFtTmwcCA5v3xWPSMEBCszbQdiLLq6aN",
+     "valueUsd": 18759.2338166146,
+     "units": 65.57973118,
+     "liqThr": 0.7
+    },
+    {
+     "sym": "TSLAx",
+     "reserve": "5iTiczqgUegqA3PpoNpotizMbY9n1sRWr3oL6igKvWuf",
+     "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+     "valueUsd": 182441.11494575356,
+     "units": 444.27399231889336,
+     "liqThr": 0.65
+    },
+    {
+     "sym": "SPYx",
+     "reserve": "UvXjBuC7YZYaGB9Rn1PpBD1GySmjzunXgE8Zev9ua8d",
+     "mint": "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W",
+     "valueUsd": 9135.529513471798,
+     "units": 12.451945781410641,
+     "liqThr": 0.75
+    }
+   ],
+   "borrows": [
+    {
+     "sym": "USDC",
+     "reserve": "97zoywd8mPZsGTg8q1wdD2Wgkdrs2tqusp1Qqcxbyj7E",
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "valueUsd": 101607.69466394889,
+     "units": 101622.9340391374,
+     "bf": 1
+    }
+   ],
+   "sdk": {
+    "limit": 138569.8355214739,
+    "debtBf": 101607.69466394889,
+    "debt": 101607.69466394889,
+    "dep": 210335.87827583996
+   }
+  },
+  {
+   "deposits": [
+    {
+     "sym": "NVDAx",
+     "reserve": "7B66Az3tJhAo4bLkX8PzTixQ9ZGyHkkjxfVLhF26sP5q",
+     "mint": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+     "valueUsd": 32307.879947450117,
+     "units": 232.21987884318122,
+     "liqThr": 0.65
+    },
+    {
+     "sym": "TSLAx",
+     "reserve": "5iTiczqgUegqA3PpoNpotizMbY9n1sRWr3oL6igKvWuf",
+     "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+     "valueUsd": 24584.04178855683,
+     "units": 59.8661677549174,
+     "liqThr": 0.65
+    },
+    {
+     "sym": "SPYx",
+     "reserve": "UvXjBuC7YZYaGB9Rn1PpBD1GySmjzunXgE8Zev9ua8d",
+     "mint": "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W",
+     "valueUsd": 47389.74691281699,
+     "units": 64.59336136815942,
+     "liqThr": 0.75
+    },
+    {
+     "sym": "GOOGLx",
+     "reserve": "4wg6rEkGgHaEuxMduP46C1xFZ24Lnp5YgdNkZAHxFzsN",
+     "mint": "XsCPL9dNWBMvFtTmwcCA5v3xWPSMEBCszbQdiLLq6aN",
+     "valueUsd": 46485.60328433431,
+     "units": 162.50734955,
+     "liqThr": 0.7
+    },
+    {
+     "sym": "QQQx",
+     "reserve": "2jerdAXR8r2B6z3P7P6VgSiePQX7wqcpbEqdDbm8mgeB",
+     "mint": "Xs8S1uUs1zvS2p7iwtsG3b6fkhpvmwz4GYU3gWAmWHZ",
+     "valueUsd": 47734.06741102025,
+     "units": 72.66482298825963,
+     "liqThr": 0.72
+    }
+   ],
+   "borrows": [
+    {
+     "sym": "USDC",
+     "reserve": "97zoywd8mPZsGTg8q1wdD2Wgkdrs2tqusp1Qqcxbyj7E",
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "valueUsd": 85194.94727488453,
+     "units": 85207.72502532933,
+     "bf": 1
+    }
+   ],
+   "sdk": {
+    "limit": 139430.51014798586,
+    "debtBf": 85194.94727488453,
+    "debt": 85194.94727488453,
+    "dep": 198501.3393441785
+   }
+  },
+  {
+   "deposits": [
+    {
+     "sym": "TSLAx",
+     "reserve": "5iTiczqgUegqA3PpoNpotizMbY9n1sRWr3oL6igKvWuf",
+     "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+     "valueUsd": 122461.92337840366,
+     "units": 298.2148383742936,
+     "liqThr": 0.65
+    }
+   ],
+   "borrows": [
+    {
+     "sym": "USDC",
+     "reserve": "97zoywd8mPZsGTg8q1wdD2Wgkdrs2tqusp1Qqcxbyj7E",
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "valueUsd": 44319.17848360993,
+     "units": 44325.825584414575,
+     "bf": 1
+    }
+   ],
+   "sdk": {
+    "limit": 79600.25019596239,
+    "debtBf": 44319.17848360993,
+    "debt": 44319.17848360993,
+    "dep": 122461.92337840366
+   }
+  },
+  {
+   "deposits": [
+    {
+     "sym": "TSLAx",
+     "reserve": "5iTiczqgUegqA3PpoNpotizMbY9n1sRWr3oL6igKvWuf",
+     "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+     "valueUsd": 44282.759876361204,
+     "units": 107.83577225462366,
+     "liqThr": 0.65
+    },
+    {
+     "sym": "AAPLx",
+     "reserve": "CKJbqakbPGyhziowm19LPYz636UszuezfkitmpRtcLSH",
+     "mint": "XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp",
+     "valueUsd": 29458.66096970434,
+     "units": 84.8684177,
+     "liqThr": 0.5
+    },
+    {
+     "sym": "GOOGLx",
+     "reserve": "4wg6rEkGgHaEuxMduP46C1xFZ24Lnp5YgdNkZAHxFzsN",
+     "mint": "XsCPL9dNWBMvFtTmwcCA5v3xWPSMEBCszbQdiLLq6aN",
+     "valueUsd": 15422.30280047075,
+     "units": 53.91427399,
+     "liqThr": 0.7
+    }
+   ],
+   "borrows": [
+    {
+     "sym": "USDC",
+     "reserve": "97zoywd8mPZsGTg8q1wdD2Wgkdrs2tqusp1Qqcxbyj7E",
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "valueUsd": 44166.7909422071,
+     "units": 44173.41518754863,
+     "bf": 1
+    }
+   ],
+   "sdk": {
+    "limit": 54308.736364816476,
+    "debtBf": 44166.7909422071,
+    "debt": 44166.7909422071,
+    "dep": 89163.7236465363
+   }
+  },
+  {
+   "deposits": [
+    {
+     "sym": "CRCLx",
+     "reserve": "57qagnQFuWw1seEqi6Z5JBvkm5xH5svdmq9dtqxG1rYy",
+     "mint": "XsueG8BtpquVJX9LVLLEGuViXUungE6WmK5YZ3p3bd1",
+     "valueUsd": 223300,
+     "units": 5000,
+     "liqThr": 0.4
+    }
+   ],
+   "borrows": [
+    {
+     "sym": "USDC",
+     "reserve": "97zoywd8mPZsGTg8q1wdD2Wgkdrs2tqusp1Qqcxbyj7E",
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "valueUsd": 40089.5267203911,
+     "units": 40095.53944748664,
+     "bf": 1
+    }
+   ],
+   "sdk": {
+    "limit": 89320,
+    "debtBf": 40089.5267203911,
+    "debt": 40089.5267203911,
+    "dep": 223300
+   }
+  },
+  {
+   "deposits": [
+    {
+     "sym": "MSTRx",
+     "reserve": "Cwy2WJoswCMyfPtWTrmiaDLXC3phz3qwr1TaT4kaSAyD",
+     "mint": "XsP7xzNPvEHS1m6qfanPUGjNmdnmsLKEoNAnHjdxxyZ",
+     "valueUsd": 148225.02767108724,
+     "units": 2301.09489515,
+     "liqThr": 0.4
+    }
+   ],
+   "borrows": [
+    {
+     "sym": "USDC",
+     "reserve": "97zoywd8mPZsGTg8q1wdD2Wgkdrs2tqusp1Qqcxbyj7E",
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "valueUsd": 37091.56563831086,
+     "units": 37097.12872373427,
+     "bf": 1
+    }
+   ],
+   "sdk": {
+    "limit": 59290.0110684349,
+    "debtBf": 37091.56563831086,
+    "debt": 37091.56563831086,
+    "dep": 148225.02767108724
+   }
+  },
+  {
+   "deposits": [
+    {
+     "sym": "SPYx",
+     "reserve": "UvXjBuC7YZYaGB9Rn1PpBD1GySmjzunXgE8Zev9ua8d",
+     "mint": "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W",
+     "valueUsd": 106086.39856745521,
+     "units": 144.5983050198757,
+     "liqThr": 0.75
+    },
+    {
+     "sym": "USDC",
+     "reserve": "97zoywd8mPZsGTg8q1wdD2Wgkdrs2tqusp1Qqcxbyj7E",
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "valueUsd": 15.486522196544517,
+     "units": 15.48884490372628,
+     "liqThr": 0.9
+    }
+   ],
+   "borrows": [
+    {
+     "sym": "QQQx",
+     "reserve": "2jerdAXR8r2B6z3P7P6VgSiePQX7wqcpbEqdDbm8mgeB",
+     "mint": "Xs8S1uUs1zvS2p7iwtsG3b6fkhpvmwz4GYU3gWAmWHZ",
+     "valueUsd": 36431.405858375074,
+     "units": 55.45895838118118,
+     "bf": 1.66
+    }
+   ],
+   "sdk": {
+    "limit": 79578.7367955683,
+    "debtBf": 60476.13372490262,
+    "debt": 36431.405858375074,
+    "dep": 106101.88508965175
+   }
+  },
+  {
+   "deposits": [
+    {
+     "sym": "QQQx",
+     "reserve": "2jerdAXR8r2B6z3P7P6VgSiePQX7wqcpbEqdDbm8mgeB",
+     "mint": "Xs8S1uUs1zvS2p7iwtsG3b6fkhpvmwz4GYU3gWAmWHZ",
+     "valueUsd": 1069922.2374151463,
+     "units": 1628.7258599510278,
+     "liqThr": 0.72
+    }
+   ],
+   "borrows": [
+    {
+     "sym": "USDC",
+     "reserve": "97zoywd8mPZsGTg8q1wdD2Wgkdrs2tqusp1Qqcxbyj7E",
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "valueUsd": 36275.64200348756,
+     "units": 36281.08271465145,
+     "bf": 1
+    }
+   ],
+   "sdk": {
+    "limit": 770344.0109389053,
+    "debtBf": 36275.64200348756,
+    "debt": 36275.64200348756,
+    "dep": 1069922.2374151463
+   }
+  },
+  {
+   "deposits": [
+    {
+     "sym": "NVDAx",
+     "reserve": "7B66Az3tJhAo4bLkX8PzTixQ9ZGyHkkjxfVLhF26sP5q",
+     "mint": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+     "valueUsd": 78331.60230910098,
+     "units": 563.0253432722483,
+     "liqThr": 0.65
+    },
+    {
+     "sym": "GOOGLx",
+     "reserve": "4wg6rEkGgHaEuxMduP46C1xFZ24Lnp5YgdNkZAHxFzsN",
+     "mint": "XsCPL9dNWBMvFtTmwcCA5v3xWPSMEBCszbQdiLLq6aN",
+     "valueUsd": 57077.13224201259,
+     "units": 199.53389491,
+     "liqThr": 0.7
+    }
+   ],
+   "borrows": [
+    {
+     "sym": "USDC",
+     "reserve": "97zoywd8mPZsGTg8q1wdD2Wgkdrs2tqusp1Qqcxbyj7E",
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "valueUsd": 31483.394772789863,
+     "units": 31488.11673077481,
+     "bf": 1
+    }
+   ],
+   "sdk": {
+    "limit": 90869.53407032444,
+    "debtBf": 31483.394772789863,
+    "debt": 31483.394772789863,
+    "dep": 135408.73455111356
+   }
+  },
+  {
+   "deposits": [
+    {
+     "sym": "TSLAx",
+     "reserve": "5iTiczqgUegqA3PpoNpotizMbY9n1sRWr3oL6igKvWuf",
+     "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+     "valueUsd": 66688.31786125562,
+     "units": 162.39697518873888,
+     "liqThr": 0.65
+    }
+   ],
+   "borrows": [
+    {
+     "sym": "USDC",
+     "reserve": "97zoywd8mPZsGTg8q1wdD2Wgkdrs2tqusp1Qqcxbyj7E",
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "valueUsd": 31321.50670463045,
+     "units": 31326.204382239608,
+     "bf": 1
+    }
+   ],
+   "sdk": {
+    "limit": 43347.40660981616,
+    "debtBf": 31321.50670463045,
+    "debt": 31321.50670463045,
+    "dep": 66688.31786125562
+   }
+  },
+  {
+   "deposits": [
+    {
+     "sym": "SPYx",
+     "reserve": "UvXjBuC7YZYaGB9Rn1PpBD1GySmjzunXgE8Zev9ua8d",
+     "mint": "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W",
+     "valueUsd": 46527.875453639164,
+     "units": 63.418609903079975,
+     "liqThr": 0.75
+    },
+    {
+     "sym": "QQQx",
+     "reserve": "2jerdAXR8r2B6z3P7P6VgSiePQX7wqcpbEqdDbm8mgeB",
+     "mint": "Xs8S1uUs1zvS2p7iwtsG3b6fkhpvmwz4GYU3gWAmWHZ",
+     "valueUsd": 5904.444089750287,
+     "units": 8.988242735139888,
+     "liqThr": 0.72
+    }
+   ],
+   "borrows": [
+    {
+     "sym": "USDC",
+     "reserve": "97zoywd8mPZsGTg8q1wdD2Wgkdrs2tqusp1Qqcxbyj7E",
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "valueUsd": 29415.274473699505,
+     "units": 29419.686249849532,
+     "bf": 1
+    }
+   ],
+   "sdk": {
+    "limit": 39147.10633484958,
+    "debtBf": 29415.274473699505,
+    "debt": 29415.274473699505,
+    "dep": 52432.31954338946
+   }
+  },
+  {
+   "deposits": [
+    {
+     "sym": "TSLAx",
+     "reserve": "5iTiczqgUegqA3PpoNpotizMbY9n1sRWr3oL6igKvWuf",
+     "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+     "valueUsd": 80429.68797048314,
+     "units": 195.8594617569296,
+     "liqThr": 0.65
+    }
+   ],
+   "borrows": [
+    {
+     "sym": "USDC",
+     "reserve": "97zoywd8mPZsGTg8q1wdD2Wgkdrs2tqusp1Qqcxbyj7E",
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "valueUsd": 29278.87107687985,
+     "units": 29283.26239490859,
+     "bf": 1
+    }
+   ],
+   "sdk": {
+    "limit": 52279.297180814036,
+    "debtBf": 29278.87107687985,
+    "debt": 29278.87107687985,
+    "dep": 80429.68797048314
+   }
+  },
+  {
+   "deposits": [
+    {
+     "sym": "cbBTC",
+     "reserve": "5AWpVYJvNASoUM8toSDQRcVyA9dvoUuFj5qNx9v32bjj",
+     "mint": "cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij",
+     "valueUsd": 49772.59307293004,
+     "units": 1.03023406,
+     "liqThr": 0.8
+    }
+   ],
+   "borrows": [
+    {
+     "sym": "USDC",
+     "reserve": "97zoywd8mPZsGTg8q1wdD2Wgkdrs2tqusp1Qqcxbyj7E",
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "valueUsd": 24777.766592055472,
+     "units": 24781.48282321964,
+     "bf": 1
+    }
+   ],
+   "sdk": {
+    "limit": 39818.07445834403,
+    "debtBf": 24777.766592055472,
+    "debt": 24777.766592055472,
+    "dep": 49772.59307293004
+   }
+  },
+  {
+   "deposits": [
+    {
+     "sym": "NVDAx",
+     "reserve": "7B66Az3tJhAo4bLkX8PzTixQ9ZGyHkkjxfVLhF26sP5q",
+     "mint": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+     "valueUsd": 6187.968810330493,
+     "units": 44.47736495732966,
+     "liqThr": 0.65
+    },
+    {
+     "sym": "GOOGLx",
+     "reserve": "4wg6rEkGgHaEuxMduP46C1xFZ24Lnp5YgdNkZAHxFzsN",
+     "mint": "XsCPL9dNWBMvFtTmwcCA5v3xWPSMEBCszbQdiLLq6aN",
+     "valueUsd": 14785.77767374085,
+     "units": 51.68906868,
+     "liqThr": 0.7
+    },
+    {
+     "sym": "QQQx",
+     "reserve": "2jerdAXR8r2B6z3P7P6VgSiePQX7wqcpbEqdDbm8mgeB",
+     "mint": "Xs8S1uUs1zvS2p7iwtsG3b6fkhpvmwz4GYU3gWAmWHZ",
+     "valueUsd": 10154.575451915667,
+     "units": 15.458151122567562,
+     "liqThr": 0.72
+    },
+    {
+     "sym": "SPYx",
+     "reserve": "UvXjBuC7YZYaGB9Rn1PpBD1GySmjzunXgE8Zev9ua8d",
+     "mint": "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W",
+     "valueUsd": 9314.94875621629,
+     "units": 12.696498511441407,
+     "liqThr": 0.75
+    }
+   ],
+   "borrows": [
+    {
+     "sym": "USDC",
+     "reserve": "97zoywd8mPZsGTg8q1wdD2Wgkdrs2tqusp1Qqcxbyj7E",
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "valueUsd": 23768.857566553404,
+     "units": 23772.42247902836,
+     "bf": 1
+    }
+   ],
+   "sdk": {
+    "limit": 28669.729990874912,
+    "debtBf": 23768.857566553404,
+    "debt": 23768.857566553404,
+    "dep": 40443.2706922033
+   }
+  },
+  {
+   "deposits": [
+    {
+     "sym": "TSLAx",
+     "reserve": "5iTiczqgUegqA3PpoNpotizMbY9n1sRWr3oL6igKvWuf",
+     "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+     "valueUsd": 110553.03816451694,
+     "units": 269.21475262271264,
+     "liqThr": 0.65
+    }
+   ],
+   "borrows": [
+    {
+     "sym": "USDC",
+     "reserve": "97zoywd8mPZsGTg8q1wdD2Wgkdrs2tqusp1Qqcxbyj7E",
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "valueUsd": 23285.122820180823,
+     "units": 23288.61518091335,
+     "bf": 1
+    }
+   ],
+   "sdk": {
+    "limit": 71859.47480693602,
+    "debtBf": 23285.122820180823,
+    "debt": 23285.122820180823,
+    "dep": 110553.03816451694
+   }
+  },
+  {
+   "deposits": [
+    {
+     "sym": "QQQx",
+     "reserve": "2jerdAXR8r2B6z3P7P6VgSiePQX7wqcpbEqdDbm8mgeB",
+     "mint": "Xs8S1uUs1zvS2p7iwtsG3b6fkhpvmwz4GYU3gWAmWHZ",
+     "valueUsd": 212551.90209681634,
+     "units": 323.5644305919191,
+     "liqThr": 0.72
+    }
+   ],
+   "borrows": [
+    {
+     "sym": "USDC",
+     "reserve": "97zoywd8mPZsGTg8q1wdD2Wgkdrs2tqusp1Qqcxbyj7E",
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "valueUsd": 125470.54830476908,
+     "units": 125489.36669019793,
+     "bf": 1
+    }
+   ],
+   "sdk": {
+    "limit": 153037.36950970776,
+    "debtBf": 125470.54830476908,
+    "debt": 125470.54830476908,
+    "dep": 212551.90209681634
+   }
+  },
+  {
+   "deposits": [
+    {
+     "sym": "GOOGLx",
+     "reserve": "4wg6rEkGgHaEuxMduP46C1xFZ24Lnp5YgdNkZAHxFzsN",
+     "mint": "XsCPL9dNWBMvFtTmwcCA5v3xWPSMEBCszbQdiLLq6aN",
+     "valueUsd": 3704.365616048246,
+     "units": 12.9499586,
+     "liqThr": 0.7
+    },
+    {
+     "sym": "SPYx",
+     "reserve": "UvXjBuC7YZYaGB9Rn1PpBD1GySmjzunXgE8Zev9ua8d",
+     "mint": "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W",
+     "valueUsd": 23023.27754741693,
+     "units": 31.381279356390053,
+     "liqThr": 0.75
+    }
+   ],
+   "borrows": [
+    {
+     "sym": "QQQx",
+     "reserve": "2jerdAXR8r2B6z3P7P6VgSiePQX7wqcpbEqdDbm8mgeB",
+     "mint": "Xs8S1uUs1zvS2p7iwtsG3b6fkhpvmwz4GYU3gWAmWHZ",
+     "valueUsd": 9813.37069094276,
+     "units": 14.938740460464137,
+     "bf": 1.66
+    }
+   ],
+   "sdk": {
+    "limit": 19860.51409179647,
+    "debtBf": 16290.195346964983,
+    "debt": 9813.37069094276,
+    "dep": 26727.643163465174
+   }
+  },
+  {
+   "deposits": [
+    {
+     "sym": "MSTRx",
+     "reserve": "Cwy2WJoswCMyfPtWTrmiaDLXC3phz3qwr1TaT4kaSAyD",
+     "mint": "XsP7xzNPvEHS1m6qfanPUGjNmdnmsLKEoNAnHjdxxyZ",
+     "valueUsd": 3221.4928118789,
+     "units": 50.01153166,
+     "liqThr": 0.4
+    },
+    {
+     "sym": "cbBTC",
+     "reserve": "5AWpVYJvNASoUM8toSDQRcVyA9dvoUuFj5qNx9v32bjj",
+     "mint": "cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij",
+     "valueUsd": 3452.885334458597,
+     "units": 0.07147066,
+     "liqThr": 0.8
+    },
+    {
+     "sym": "TSLAx",
+     "reserve": "5iTiczqgUegqA3PpoNpotizMbY9n1sRWr3oL6igKvWuf",
+     "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+     "valueUsd": 551.4000425589641,
+     "units": 1.3427494035284648,
+     "liqThr": 0.65
+    },
+    {
+     "sym": "QQQx",
+     "reserve": "2jerdAXR8r2B6z3P7P6VgSiePQX7wqcpbEqdDbm8mgeB",
+     "mint": "Xs8S1uUs1zvS2p7iwtsG3b6fkhpvmwz4GYU3gWAmWHZ",
+     "valueUsd": 417.1774335800824,
+     "units": 0.6350626713782738,
+     "liqThr": 0.72
+    },
+    {
+     "sym": "GOOGLx",
+     "reserve": "4wg6rEkGgHaEuxMduP46C1xFZ24Lnp5YgdNkZAHxFzsN",
+     "mint": "XsCPL9dNWBMvFtTmwcCA5v3xWPSMEBCszbQdiLLq6aN",
+     "valueUsd": 57.10044124051522,
+     "units": 0.19961538,
+     "liqThr": 0.7
+    },
+    {
+     "sym": "NVDAx",
+     "reserve": "7B66Az3tJhAo4bLkX8PzTixQ9ZGyHkkjxfVLhF26sP5q",
+     "mint": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+     "valueUsd": 69.82885921500551,
+     "units": 0.5019100372120192,
+     "liqThr": 0.65
+    }
+   ],
+   "borrows": [
+    {
+     "sym": "USDC",
+     "reserve": "97zoywd8mPZsGTg8q1wdD2Wgkdrs2tqusp1Qqcxbyj7E",
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "valueUsd": 3904.1712322575836,
+     "units": 3904.75678958575,
+     "bf": 1
+    }
+   ],
+   "sdk": {
+    "limit": 4795.042239517537,
+    "debtBf": 3904.1712322575836,
+    "debt": 3904.1712322575836,
+    "dep": 7769.884922932064
+   }
+  },
+  {
+   "deposits": [
+    {
+     "sym": "TSLAx",
+     "reserve": "5iTiczqgUegqA3PpoNpotizMbY9n1sRWr3oL6igKvWuf",
+     "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+     "valueUsd": 541.0361647066272,
+     "units": 1.3175116637200226,
+     "liqThr": 0.65
+    },
+    {
+     "sym": "AAPLx",
+     "reserve": "CKJbqakbPGyhziowm19LPYz636UszuezfkitmpRtcLSH",
+     "mint": "XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp",
+     "valueUsd": 109.62014051546316,
+     "units": 0.31580824,
+     "liqThr": 0.5
+    },
+    {
+     "sym": "SPYx",
+     "reserve": "UvXjBuC7YZYaGB9Rn1PpBD1GySmjzunXgE8Zev9ua8d",
+     "mint": "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W",
+     "valueUsd": 2990.7682993363132,
+     "units": 4.076488905561505,
+     "liqThr": 0.75
+    },
+    {
+     "sym": "NVDAx",
+     "reserve": "7B66Az3tJhAo4bLkX8PzTixQ9ZGyHkkjxfVLhF26sP5q",
+     "mint": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+     "valueUsd": 138.34945418553755,
+     "units": 0.9944166420465306,
+     "liqThr": 0.65
+    },
+    {
+     "sym": "QQQx",
+     "reserve": "2jerdAXR8r2B6z3P7P6VgSiePQX7wqcpbEqdDbm8mgeB",
+     "mint": "Xs8S1uUs1zvS2p7iwtsG3b6fkhpvmwz4GYU3gWAmWHZ",
+     "valueUsd": 100.50116402380392,
+     "units": 0.15299134747980342,
+     "liqThr": 0.72
+    }
+   ],
+   "borrows": [
+    {
+     "sym": "USDC",
+     "reserve": "97zoywd8mPZsGTg8q1wdD2Wgkdrs2tqusp1Qqcxbyj7E",
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "valueUsd": 2002.652650602578,
+     "units": 2002.9530134364732,
+     "bf": 1
+    }
+   ],
+   "sdk": {
+    "limit": 2811.8477851370126,
+    "debtBf": 2002.652650602578,
+    "debt": 2002.652650602578,
+    "dep": 3880.275222767745
+   }
+  },
+  {
+   "deposits": [
+    {
+     "sym": "SPYx",
+     "reserve": "UvXjBuC7YZYaGB9Rn1PpBD1GySmjzunXgE8Zev9ua8d",
+     "mint": "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W",
+     "valueUsd": 2045.0394034850615,
+     "units": 2.7874377435366546,
+     "liqThr": 0.75
+    }
+   ],
+   "borrows": [
+    {
+     "sym": "USDC",
+     "reserve": "97zoywd8mPZsGTg8q1wdD2Wgkdrs2tqusp1Qqcxbyj7E",
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "valueUsd": 1264.8415149656264,
+     "units": 1265.0312190472346,
+     "bf": 1
+    }
+   ],
+   "sdk": {
+    "limit": 1533.779552613796,
+    "debtBf": 1264.8415149656264,
+    "debt": 1264.8415149656264,
+    "dep": 2045.0394034850615
+   }
+  },
+  {
+   "deposits": [
+    {
+     "sym": "USDC",
+     "reserve": "97zoywd8mPZsGTg8q1wdD2Wgkdrs2tqusp1Qqcxbyj7E",
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "valueUsd": 2533.2131060136035,
+     "units": 2533.5930436264257,
+     "liqThr": 0.9
+    }
+   ],
+   "borrows": [
+    {
+     "sym": "NVDAx",
+     "reserve": "7B66Az3tJhAo4bLkX8PzTixQ9ZGyHkkjxfVLhF26sP5q",
+     "mint": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+     "valueUsd": 0.6115494123627446,
+     "units": 0.0043956437462466065,
+     "bf": 2.25
+    },
+    {
+     "sym": "QQQx",
+     "reserve": "2jerdAXR8r2B6z3P7P6VgSiePQX7wqcpbEqdDbm8mgeB",
+     "mint": "Xs8S1uUs1zvS2p7iwtsG3b6fkhpvmwz4GYU3gWAmWHZ",
+     "valueUsd": 887.5411729595962,
+     "units": 1.3510900228253337,
+     "bf": 1.66
+    }
+   ],
+   "sdk": {
+    "limit": 2279.8917954122435,
+    "debtBf": 1474.6943332907458,
+    "debt": 888.1527223719589,
+    "dep": 2533.2131060136035
+   }
+  },
+  {
+   "deposits": [
+    {
+     "sym": "TSLAx",
+     "reserve": "5iTiczqgUegqA3PpoNpotizMbY9n1sRWr3oL6igKvWuf",
+     "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+     "valueUsd": 1533.8655079181406,
+     "units": 3.735213704902327,
+     "liqThr": 0.65
+    }
+   ],
+   "borrows": [
+    {
+     "sym": "USDC",
+     "reserve": "97zoywd8mPZsGTg8q1wdD2Wgkdrs2tqusp1Qqcxbyj7E",
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "valueUsd": 651.1586795656768,
+     "units": 651.2563419667181,
+     "bf": 1
+    }
+   ],
+   "sdk": {
+    "limit": 997.0125801467914,
+    "debtBf": 651.1586795656768,
+    "debt": 651.1586795656768,
+    "dep": 1533.8655079181406
+   }
+  },
+  {
+   "deposits": [
+    {
+     "sym": "USDC",
+     "reserve": "97zoywd8mPZsGTg8q1wdD2Wgkdrs2tqusp1Qqcxbyj7E",
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "valueUsd": 1725.2219692779495,
+     "units": 1725.4807223670757,
+     "liqThr": 0.9
+    }
+   ],
+   "borrows": [
+    {
+     "sym": "USDC",
+     "reserve": "97zoywd8mPZsGTg8q1wdD2Wgkdrs2tqusp1Qqcxbyj7E",
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "valueUsd": 501.6224050192191,
+     "units": 501.6976395972531,
+     "bf": 1
+    }
+   ],
+   "sdk": {
+    "limit": 1552.6997723501545,
+    "debtBf": 501.6224050192191,
+    "debt": 501.6224050192191,
+    "dep": 1725.2219692779495
+   }
+  },
+  {
+   "deposits": [
+    {
+     "sym": "GOOGLx",
+     "reserve": "4wg6rEkGgHaEuxMduP46C1xFZ24Lnp5YgdNkZAHxFzsN",
+     "mint": "XsCPL9dNWBMvFtTmwcCA5v3xWPSMEBCszbQdiLLq6aN",
+     "valueUsd": 787.2562970103224,
+     "units": 2.75214099,
+     "liqThr": 0.7
+    }
+   ],
+   "borrows": [
+    {
+     "sym": "USDC",
+     "reserve": "97zoywd8mPZsGTg8q1wdD2Wgkdrs2tqusp1Qqcxbyj7E",
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "valueUsd": 356.99897238591274,
+     "units": 357.0525159812093,
+     "bf": 1
+    }
+   ],
+   "sdk": {
+    "limit": 551.0794079072257,
+    "debtBf": 356.99897238591274,
+    "debt": 356.99897238591274,
+    "dep": 787.2562970103224
+   }
+  },
+  {
+   "deposits": [
+    {
+     "sym": "SPYx",
+     "reserve": "UvXjBuC7YZYaGB9Rn1PpBD1GySmjzunXgE8Zev9ua8d",
+     "mint": "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W",
+     "valueUsd": 561.1649546727915,
+     "units": 0.7648812890056383,
+     "liqThr": 0.75
+    }
+   ],
+   "borrows": [
+    {
+     "sym": "USDC",
+     "reserve": "97zoywd8mPZsGTg8q1wdD2Wgkdrs2tqusp1Qqcxbyj7E",
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "valueUsd": 287.48783314099666,
+     "units": 287.530951282451,
+     "bf": 1
+    }
+   ],
+   "sdk": {
+    "limit": 420.8737160045937,
+    "debtBf": 287.48783314099666,
+    "debt": 287.48783314099666,
+    "dep": 561.1649546727915
+   }
+  },
+  {
+   "deposits": [
+    {
+     "sym": "SPYx",
+     "reserve": "UvXjBuC7YZYaGB9Rn1PpBD1GySmjzunXgE8Zev9ua8d",
+     "mint": "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W",
+     "valueUsd": 389.59841442161434,
+     "units": 0.5310319807677858,
+     "liqThr": 0.75
+    },
+    {
+     "sym": "GOOGLx",
+     "reserve": "4wg6rEkGgHaEuxMduP46C1xFZ24Lnp5YgdNkZAHxFzsN",
+     "mint": "XsCPL9dNWBMvFtTmwcCA5v3xWPSMEBCszbQdiLLq6aN",
+     "valueUsd": 201.6510593981196,
+     "units": 0.70494469,
+     "liqThr": 0.7
+    }
+   ],
+   "borrows": [
+    {
+     "sym": "USDC",
+     "reserve": "97zoywd8mPZsGTg8q1wdD2Wgkdrs2tqusp1Qqcxbyj7E",
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "valueUsd": 201.44420399426318,
+     "units": 201.47441709785116,
+     "bf": 1
+    }
+   ],
+   "sdk": {
+    "limit": 433.3545523948945,
+    "debtBf": 201.44420399426318,
+    "debt": 201.44420399426318,
+    "dep": 591.249473819734
+   }
+  },
+  {
+   "deposits": [
+    {
+     "sym": "GOOGLx",
+     "reserve": "4wg6rEkGgHaEuxMduP46C1xFZ24Lnp5YgdNkZAHxFzsN",
+     "mint": "XsCPL9dNWBMvFtTmwcCA5v3xWPSMEBCszbQdiLLq6aN",
+     "valueUsd": 4.1265992547714,
+     "units": 0.01442603,
+     "liqThr": 0.7
+    },
+    {
+     "sym": "SPYx",
+     "reserve": "UvXjBuC7YZYaGB9Rn1PpBD1GySmjzunXgE8Zev9ua8d",
+     "mint": "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W",
+     "valueUsd": 23.1971484630785,
+     "units": 0.03161826958356729,
+     "liqThr": 0.75
+    },
+    {
+     "sym": "TSLAx",
+     "reserve": "5iTiczqgUegqA3PpoNpotizMbY9n1sRWr3oL6igKvWuf",
+     "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+     "valueUsd": 0.03040392494851339,
+     "units": 0.00007403853634119906,
+     "liqThr": 0.65
+    },
+    {
+     "sym": "NVDAx",
+     "reserve": "7B66Az3tJhAo4bLkX8PzTixQ9ZGyHkkjxfVLhF26sP5q",
+     "mint": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+     "valueUsd": 0.021920292797455863,
+     "units": 0.00015755684823367714,
+     "liqThr": 0.65
+    },
+    {
+     "sym": "QQQx",
+     "reserve": "2jerdAXR8r2B6z3P7P6VgSiePQX7wqcpbEqdDbm8mgeB",
+     "mint": "Xs8S1uUs1zvS2p7iwtsG3b6fkhpvmwz4GYU3gWAmWHZ",
+     "valueUsd": 237.33066579372198,
+     "units": 0.3612847543682222,
+     "liqThr": 0.72
+    },
+    {
+     "sym": "MSTRx",
+     "reserve": "Cwy2WJoswCMyfPtWTrmiaDLXC3phz3qwr1TaT4kaSAyD",
+     "mint": "XsP7xzNPvEHS1m6qfanPUGjNmdnmsLKEoNAnHjdxxyZ",
+     "valueUsd": 0.25426726195,
+     "units": 0.00394733,
+     "liqThr": 0.4
+    },
+    {
+     "sym": "AAPLx",
+     "reserve": "CKJbqakbPGyhziowm19LPYz636UszuezfkitmpRtcLSH",
+     "mint": "XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp",
+     "valueUsd": 5.637205749377322,
+     "units": 0.01624041,
+     "liqThr": 0.5
+    },
+    {
+     "sym": "HOODx",
+     "reserve": "4UBJu5Xp1aziV9frBQBhc1RnKrgXHAWHYejQytkYr8gq",
+     "mint": "XsvNBAYkrDRNhA7wPHQfX3ZUXZyZLdnCQDfHZ56bzpg",
+     "valueUsd": 5.1727435425,
+     "units": 0.0748859,
+     "liqThr": 0.4
+    }
+   ],
+   "borrows": [
+    {
+     "sym": "USDC",
+     "reserve": "97zoywd8mPZsGTg8q1wdD2Wgkdrs2tqusp1Qqcxbyj7E",
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "valueUsd": 164.63361248755393,
+     "units": 164.65830464691877,
+     "bf": 1
+    }
+   ],
+   "sdk": {
+    "limit": 196.18797813513223,
+    "debtBf": 164.63361248755393,
+    "debt": 164.63361248755393,
+    "dep": 275.77095428314516
+   }
+  },
+  {
+   "deposits": [
+    {
+     "sym": "TSLAx",
+     "reserve": "5iTiczqgUegqA3PpoNpotizMbY9n1sRWr3oL6igKvWuf",
+     "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+     "valueUsd": 596.0224617823628,
+     "units": 1.4514123019173575,
+     "liqThr": 0.65
+    }
+   ],
+   "borrows": [
+    {
+     "sym": "USDC",
+     "reserve": "97zoywd8mPZsGTg8q1wdD2Wgkdrs2tqusp1Qqcxbyj7E",
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "valueUsd": 133.66712391344416,
+     "units": 133.68717164170354,
+     "bf": 1
+    }
+   ],
+   "sdk": {
+    "limit": 387.41460015853585,
+    "debtBf": 133.66712391344416,
+    "debt": 133.66712391344416,
+    "dep": 596.0224617823628
+   }
+  },
+  {
+   "deposits": [
+    {
+     "sym": "MSTRx",
+     "reserve": "Cwy2WJoswCMyfPtWTrmiaDLXC3phz3qwr1TaT4kaSAyD",
+     "mint": "XsP7xzNPvEHS1m6qfanPUGjNmdnmsLKEoNAnHjdxxyZ",
+     "valueUsd": 332.4149434671,
+     "units": 5.16052074,
+     "liqThr": 0.4
+    }
+   ],
+   "borrows": [
+    {
+     "sym": "USDC",
+     "reserve": "97zoywd8mPZsGTg8q1wdD2Wgkdrs2tqusp1Qqcxbyj7E",
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "valueUsd": 101.77699002123984,
+     "units": 101.79225478776782,
+     "bf": 1
+    }
+   ],
+   "sdk": {
+    "limit": 132.96597738684,
+    "debtBf": 101.77699002123984,
+    "debt": 101.77699002123984,
+    "dep": 332.4149434671
+   }
+  },
+  {
+   "deposits": [
+    {
+     "sym": "SPYx",
+     "reserve": "UvXjBuC7YZYaGB9Rn1PpBD1GySmjzunXgE8Zev9ua8d",
+     "mint": "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W",
+     "valueUsd": 79.9571457921299,
+     "units": 0.10898350695181311,
+     "liqThr": 0.75
+    },
+    {
+     "sym": "GOOGLx",
+     "reserve": "4wg6rEkGgHaEuxMduP46C1xFZ24Lnp5YgdNkZAHxFzsN",
+     "mint": "XsCPL9dNWBMvFtTmwcCA5v3xWPSMEBCszbQdiLLq6aN",
+     "valueUsd": 8.25625926929625,
+     "units": 0.02886276,
+     "liqThr": 0.7
+    },
+    {
+     "sym": "cbBTC",
+     "reserve": "5AWpVYJvNASoUM8toSDQRcVyA9dvoUuFj5qNx9v32bjj",
+     "mint": "cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij",
+     "valueUsd": 86.17495107475555,
+     "units": 0.00178372,
+     "liqThr": 0.8
+    },
+    {
+     "sym": "NVDAx",
+     "reserve": "7B66Az3tJhAo4bLkX8PzTixQ9ZGyHkkjxfVLhF26sP5q",
+     "mint": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+     "valueUsd": 5.765723015021132,
+     "units": 0.04144238192568937,
+     "liqThr": 0.65
+    }
+   ],
+   "borrows": [
+    {
+     "sym": "USDC",
+     "reserve": "97zoywd8mPZsGTg8q1wdD2Wgkdrs2tqusp1Qqcxbyj7E",
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "valueUsd": 73.430867671132,
+     "units": 73.4418810156091,
+     "bf": 1
+    }
+   ],
+   "sdk": {
+    "limit": 138.43492165217296,
+    "debtBf": 73.430867671132,
+    "debt": 73.430867671132,
+    "dep": 180.1540791512028
+   }
+  }
+ ]
+}

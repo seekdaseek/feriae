@@ -1,0 +1,97 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { health, scenarios, liquidationOdds, solveRepay, solveTopUp, aggregate, modelStatus, realised } from '../lib/model.js';
+import { dexPrices } from '../lib/prices.js';
+const model = JSON.parse(fs.readFileSync(new URL('../data/model.json', import.meta.url)));
+const fx = JSON.parse(fs.readFileSync(new URL('./fixtures/obligations.json', import.meta.url))).positions;
+
+test('health math equals Kamino SDK limit/debt on every recorded obligation', () => {
+  assert.ok(fx.length >= 30);
+  for (const p of fx) {
+    const limit = p.deposits.reduce((a, d) => a + d.valueUsd * d.liqThr, 0);
+    const debt = p.borrows.reduce((a, b) => a + b.valueUsd * b.bf, 0);
+    assert.ok(Math.abs(limit - p.sdk.limit) <= 1e-9 * Math.max(1, p.sdk.limit), 'limit');
+    assert.ok(Math.abs(debt - p.sdk.debtBf) <= 1e-9 * Math.max(1, p.sdk.debtBf), 'bf-adjusted debt');
+    assert.ok(Math.abs(health(p) - p.sdk.limit / p.sdk.debtBf) < 1e-9);
+  }
+});
+
+const pos = { deposits: [{ sym: 'TSLAx', valueUsd: 1000, liqThr: 0.65 }], borrows: [{ sym: 'USDC', valueUsd: 500, bf: 1 }] };
+
+test('liquidation threshold is exact: 650/500 = 1.3, a 23.1% drop crosses 1.0', () => {
+  assert.equal(health(pos), 1.3);
+  assert.ok(health(pos, { TSLAx: 0.77 }) > 1);
+  assert.ok(health(pos, { TSLAx: 0.76 }) < 1);
+});
+
+test('weekend-price projection: Monday = W*(1+eps), eps = gamma*wk + scale*e', () => {
+  const m = { gamma: 0.25, scale_bps: { TSLAx: 100 }, scenarios: [{ ez: { TSLAx: 2 }, fill: 0 }, { ez: {}, fill: -1 }] };
+  const s = scenarios(m, { TSLAx: { dex: 98, oracle: 100 } });
+  const wk = -0.02; const e1 = 0.25 * wk + 0.01 * 2; const e2 = 0.25 * wk + 0.01 * -1;
+  assert.ok(Math.abs(s[0].TSLAx - 0.98 * (1 + e1)) < 1e-12);
+  assert.ok(Math.abs(s[1].TSLAx - 0.98 * (1 + e2)) < 1e-12, 'missing symbol uses the weekend median fill');
+});
+
+test('weekend move continues: a -6% weekend has higher odds than a flat one', () => {
+  const p = { deposits: [{ sym: 'TSLAx', valueUsd: 1000, liqThr: 0.65 }], borrows: [{ sym: 'USDC', valueUsd: 600, bf: 1 }] };
+  const flat = liquidationOdds(p, scenarios(model, { TSLAx: { dex: 100, oracle: 100 } })).p;
+  const down = liquidationOdds(p, scenarios(model, { TSLAx: { dex: 94, oracle: 100 } })).p;
+  assert.ok(down > flat, `${down} > ${flat}`);
+});
+
+test('repay solver: after repaying the solved amount, >= 90% of scenarios survive, and less does not', () => {
+  const scen = scenarios(model, { TSLAx: { dex: 94, oracle: 100 } });
+  const p = { deposits: [{ sym: 'TSLAx', valueUsd: 1000, liqThr: 0.65 }], borrows: [{ sym: 'USDC', valueUsd: 640, bf: 1 }] };
+  const r = solveRepay(p, scen, 0.9);
+  assert.ok(r && r.usd > 0);
+  const after = (u) => ({ ...p, borrows: [{ ...p.borrows[0], valueUsd: 640 - u }] });
+  assert.ok(1 - liquidationOdds(after(r.usd + 0.01), scen).p >= 0.9);
+  assert.ok(1 - liquidationOdds(after(r.usd * 0.97), scen).p < 0.9);
+});
+
+test('top-up solver reaches the same target', () => {
+  const scen = scenarios(model, { TSLAx: { dex: 94, oracle: 100 } });
+  const p = { deposits: [{ sym: 'TSLAx', valueUsd: 1000, liqThr: 0.65 }], borrows: [{ sym: 'USDC', valueUsd: 640, bf: 1 }] };
+  const t = solveTopUp(p, scen, 0.9);
+  assert.ok(t && t.usd > 0);
+  const grown = { ...p, deposits: [{ ...p.deposits[0], valueUsd: 1000 * (1 + t.extraShare + 1e-6) }] };
+  assert.ok(1 - liquidationOdds(grown, scen).p >= 0.9);
+});
+
+test('a symbol with no history gets no probability (HOODx)', () => {
+  const p = { deposits: [{ sym: 'HOODx', valueUsd: 1000, liqThr: 0.4 }], borrows: [{ sym: 'USDC', valueUsd: 300, bf: 1 }] };
+  const s = modelStatus(p, model);
+  assert.equal(s.modelled, false); assert.deepEqual(s.missing, ['HOODx']);
+});
+
+test('aggregate: median <= worst, crossings counted per weekend; realised uses actual factors', () => {
+  const scen = scenarios(model, { TSLAx: { dex: 94, oracle: 100 } });
+  const ps = [640, 600, 450, 300].map((d) => ({ deposits: [{ sym: 'TSLAx', valueUsd: 1000, liqThr: 0.65 }], borrows: [{ sym: 'USDC', valueUsd: d, bf: 1 }] }));
+  const a = aggregate(ps, scen);
+  assert.ok(a.medianDebt <= a.worstDebt);
+  assert.equal(a.scenDebt.length, scen.length);
+  assert.equal(a.weekendsWithCrossing, a.scenCount.filter((c) => c > 0).length);
+  const r = realised(ps, { TSLAx: 0.7 });
+  assert.equal(r.count, 2); assert.equal(r.debt, 640 + 600);
+});
+
+test('every price payload carries the CoinGecko attribution', async () => {
+  const fake = async () => ({ ok: true, json: async () => ({ data: { attributes: { token_prices: { MINT: '100' }, total_reserve_in_usd: { MINT: '5' }, h24_volume_usd: { MINT: '1' } } } }) });
+  const r = await dexPrices(['MINT'], { key: 'k', ttlMs: 0, fetchFn: fake });
+  assert.equal(r.attribution, 'Data by CoinGecko');
+  assert.equal(r.prices.MINT.usd, 100);
+});
+
+test('public aggregate payload contains no wallet-length base58 strings', () => {
+  const scen = scenarios(model, { TSLAx: { dex: 94, oracle: 100 } });
+  const a = aggregate(fx, scen);
+  const s = JSON.stringify({ a, fx });
+  assert.equal(/[1-9A-HJ-NP-Za-km-z]{32,44}/.test(s.replace(/"(reserve|mint)":"[^"]+"/g, '')), false);
+});
+
+test('solvers return zero when the position already survives', () => {
+  const scen = scenarios(model, { TSLAx: { dex: 94, oracle: 100 } });
+  const safe = { deposits: [{ sym: 'TSLAx', valueUsd: 1000, liqThr: 0.65 }], borrows: [{ sym: 'USDC', valueUsd: 300, bf: 1 }] };
+  assert.equal(solveRepay(safe, scen).usd, 0); assert.equal(solveTopUp(safe, scen).usd, 0);
+});

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>feriae: Monday's liquidation risk for xStocks borrowers</title>
+<meta name="description" content="If you borrow against tokenized stocks on Kamino, see on the weekend how often Monday's open would have liquidated you, and fix it before the bell.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">feriae</span><span class="tag">Monday's open, seen on the weekend</span></div>
+  <nav id="tabs" role="tablist">
+    <button role="tab" data-tab="check" class="on">Check</button>
+    <button role="tab" data-tab="weekend">This weekend</button>
+    <button role="tab" data-tab="record">Track record</button>
+  </nav>
+</header>
+<main>
+  <section id="check" class="tab on">
+    <p class="lead">Kamino reads xStock prices from an oracle that can sit on Friday's price while the weekend market moves. Paste a wallet or connect one. We replay how Monday's open compared with the weekend price over 19 past weekends and tell you how often your position would have been liquidated.</p>
+    <form id="addr" autocomplete="off">
+      <input id="address" inputmode="latin" spellcheck="false" placeholder="Solana wallet address" aria-label="Solana wallet address">
+      <button class="primary" type="submit">Check</button>
+    </form>
+    <div class="row"><button id="connect" class="ghost">Connect wallet</button><button id="demo" class="ghost">Show a typical borrower</button><span id="who" class="muted"></span></div>
+    <div id="prices"></div>
+    <div id="positions"></div>
+    <p class="muted fine">Monday's open can differ from the weekend price; here is how often it did. Odds come from 19 weekends (Jul to Nov 2026) of xStock prices on Solana DEXes against the stock's own Monday open. Not every symbol has a record yet.</p>
+  </section>
+  <section id="weekend" class="tab">
+    <div id="wk"></div>
+  </section>
+  <section id="record" class="tab">
+    <div id="rec"></div>
+  </section>
+</main>
+<footer><span>Data by <a href="https://www.coingecko.com/en/api" rel="noopener">CoinGecko</a></span><span>Read-only on mainnet. The only write is a repay or deposit that you sign.</span></footer>
+<div id="modal" hidden><div class="card" role="dialog" aria-modal="true"><div id="modal-body"></div><div class="row end"><button id="modal-close" class="ghost">Close</button><button id="modal-go" class="primary" hidden>Sign in wallet</button></div></div></div>
+<script src="/app.js" type="module"></script>
+</body>
+</html>

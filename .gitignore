@@ -1,0 +1,6 @@
+node_modules/
+probe/
+pegwatch-copy.db*
+server/data/feriae.db*
+.env
+*.env

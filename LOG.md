@@ -1,0 +1,19 @@
+# feriae LOG
+## 2026-12-07 gates + accuracy (Mac + VPS, read-only)
+- GATE 1 Analyst key: NOT YET FERIAE'S. A working key (plan=pro host, ping 200, rwas endpoints 200) sits in /opt/acervus/.env. feriae needs its own copy in /opt/feriae/.env = his secret step. Nothing copied.
+- GATE 2 klend-sdk 14.0.1 (+ @orca-so/whirlpools-client 2.0.0 needs --legacy-peer-deps): xStocks Market 5wJeMr... = 6,438 obligations read in 2.1 s (Mac) / 3.5 s (VPS) over free public RPC, no rate limit. 6,110 hold xStock collateral ($23.0M), 1,401 of them have debt ($5.8M). Sentora xStocks market 8BNUWR...: 77 obligations, 74 xStock coll ($5.8M), 64 with debt ($3.6M). Backpack market: no xStock reserves. Jupiter Lend NOT tried.
+- GATE 3 CoinGecko RWA (paths are /rwas/..., not /rwa/...): list 1,912 RWAs incl tesla/apple/nvidia/coinbase/microstrategy/circle/spy/qqq. /rwas/{id} has NO token list (tokens []). Solana xStocks appear ONLY via /rwas/{id}/tickers (Raydium CLMM, Orca, Meteora rows, mint XsDoVf... for TSLAx). /rwas/{id}/market_chart = hourly TOKENIZED price, not the stock's own close. So no Friday-close stock reference from CoinGecko; F must come from pegwatch (alpaca).
+- Kamino xStocks reserves: oracle = Scope feed 3t4JZ... (priceChain per reserve), maxAge 300 s, TWAP divergence check, price heuristic band. TSLAx LTV 55 / liq 65 / borrow factor 225%; liq bonus 5-10%. Weekend mechanism NOT yet decoded (heuristic values hex-encoded in my dump).
+- Accuracy: analysis/weekends.py + table.py on pegwatch-copy.db (not committed). 19 complete weekends (Jul 25 - Nov 28); 20th (Dec 5-6) waits for Mon Dec 7 14:30 UTC open, rerun then with a fresh copy. Labor Day weekend uses Tue Sep 8 as the open.
+- RESULT (full table in analysis/table.md): all 223 symbol-weekends: pooled weekend-price capture 34%, median 41% (gaps >= 50 bps, n=155); direction right 135/188 (72%) for gaps >= 25 bps; mean |M-F| 185 bps -> mean |M-W| 137 bps (26% error cut); W closer to Monday open than Friday close in 126/223. Gaps >= 400 bps: capture 33%, direction 24/27. Binance's 92% is for bStocks on Binance (deep venue, 7 weekends), not Raydium xStocks.
+- Worst: NVDAx Nov 21 weekend (+2,724 bps Monday gap, weekend price showed +410), MSTRx/CRCLx/TSLAx same weekend, CRCLx Sep 19 (+795 vs +22).
+- Cleanup: VPS /tmp probe dir removed. Probe code in feriae/probe. Nothing pushed, no repo yet.
+
+## 2026-12-07 later: tests fixed, deployed
+- Tests: the 3 failures were TEST bugs, not code bugs. Test position (debt 580) was too safe (650*0.92=598>580) so 0 scenarios liquidated and solvers rightly returned 0; aggregate test expected 3 liquidated at factor 0.7 but 450 debt has health 455/450>1. Fixed positions/expectations, added a "solvers return zero when safe" test. 11/11 pass on Mac and VPS.
+- Deploy: /opt/feriae (server/, web/ placeholder), PM2 `feriae` (node --env-file=/opt/feriae/.env server/server.js, :3047, 500M restart cap) + `feriae-tunnel` (tunnel 3392cb71-c7aa-4404-8436-05ddcac07bee, config /root/.cloudflared/feriae.yml, CNAME feriae.ochinimus.app). pm2 save done.
+- CoinGecko path PROVEN live on the VPS with the feriae key: onchain token_price for 10 xStock mints, "Data by CoinGecko" attribution; weekend DEX vs Kamino oracle (e.g. NVDAx -359 bps, MSTRx +319 bps at Mon 10:30 UTC premarket).
+- /api/check on a real obligation: health, odds 0/19, repay/top-up solver OK. /api/build repay $10 USDC (697 B) and deposit NVDAx (807 B) both simulate ok (unsigned, nothing sent).
+- /api/weekend: 1,141 modelled positions $8.77M debt; public payload has 0 base58 strings of 32+ chars.
+- Scheduler snapshots every 15 min Fri 20:00 UTC -> Mon 15:00 UTC; first (Dec 5 key) snapshot taken at start, so TODAY's 14:30 UTC open is a free dry run of the reconciliation.
+- Observations: Kamino reserve price bands change between reads (SPYx 515-858 earlier, 539-924 now); reserve priceTs is last reserve refresh (age ~2,000 s premarket), not Scope's own timestamp.
