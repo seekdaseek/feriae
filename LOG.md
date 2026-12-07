@@ -23,3 +23,10 @@
 - Storage v2 (snaps2/recon2). Reserve refresh time and oracle price band labelled as read from chain; Kamino changes bands over time.
 - UI (web/): Check (address/wallet-standard connect, price strip, per-position odds N of 19, repay/top-up for 90% survival, build+simulate modal, signAndSend), This weekend, Track record. Verified in Chrome: renders, typical-borrower flow, weekend and record tabs, no console errors. Wallet signing UNTESTED (no wallet in this browser). Telegram alerts NOT built.
 - Local git repo committed as seekdaseek (noreply), no remote, nothing pushed.
+
+## 2026-12-07 root cause of 43% (all weekends) vs Binance's 92%
+- Stale-price hypothesis REJECTED (analysis/freshness.py, split.py): active Sunday-night DEX price (changed within 15 min and >=100 price changes over the weekend; n=116) captures median 42% / pooled 31%; stale (n=107) median 44% / pooled 44%. Median age of the final price 10 min, median 171 price changes over 576 ticks. Same result at 5/10/30 min thresholds and flat-share terciles.
+- Premium/discount hypothesis: removing Friday's last-hour basis moves median 43% -> 41% (pooled 34% -> 32%). Using Friday's regular close instead of the held reference: 42%/35%. No effect.
+- TIMING explains most of it (analysis/timing.py): same DEX price read later vs Monday open (211 non-holiday cases): Sun 23:55 ET median 44% / pooled 34%; Mon 04:00 53/41; Mon 07:00 64/51; Mon 09:00 70/53; Mon 09:25 78/89; direction right 100% for gaps >= 200 bps at 09:00 and 09:25. Pooled 89% at 09:25 is close to Binance's 92%; median 78% remains below, unexplained (venue, sample or method).
+- Consequence: model gamma is calibrated to the Sunday-night price, so odds read in Monday premarket are conservative. Reconciliation now uses the snapshot the blob was taken from; blob only updates before Mon 00:30 ET (today's Dec 5 key still holds a Monday-premarket blob, labelled as such).
+- Infra: Cloudflare stretched max-age to 4 h on app.js (stale pages in browsers). Fixed with Cache-Control: no-store (passes through) and version-stamped asset URLs.

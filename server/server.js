@@ -79,7 +79,7 @@ async function tableAndScen() {
 
 const routes = {
   'GET /api/health': async () => [200, { ok: true, snapAgeMin: store.lastSnap() ? round((Date.now() - store.lastSnap().ts) / 60000, 1) : null, marketClosed: marketClosed(), attribution: ATTRIBUTION }],
-  'GET /api/model': async () => [200, { ...model, scenarios: undefined, attribution: ATTRIBUTION, note: 'Odds pool all symbols with a per-symbol scale because per-symbol history is only ~19 weekends. Binance Research reports 92% capture for bStocks on Binance; our xStock history on Raydium shows far less.' }],
+  'GET /api/model': async () => [200, { ...model, scenarios: undefined, attribution: ATTRIBUTION, note: 'Odds pool all symbols with a per-symbol scale because per-symbol history is only ~19 weekends.' }],
   'GET /api/weekend': async () => {
     if (!state || Date.now() - stateAt > 15 * 60_000) await refreshState(false);
     const key = weekendKey(Date.now() - 3 * 3600_000), open = mondayOpenUtc(key);
@@ -153,7 +153,12 @@ http.createServer(async (req, res) => {
     if (req.method !== 'GET') return json(res, 404, { error: 'not found' });
     let f = path.join(WEB, url.pathname === '/' ? 'index.html' : url.pathname);
     if (!f.startsWith(WEB) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) f = path.join(WEB, 'index.html');
-    res.writeHead(200, { 'content-type': MIME[path.extname(f)] || 'application/octet-stream', 'content-security-policy': CSP, 'x-content-type-options': 'nosniff', 'cache-control': 'no-cache' });
+    const hdr = { 'content-type': MIME[path.extname(f)] || 'application/octet-stream', 'content-security-policy': CSP, 'x-content-type-options': 'nosniff', 'cache-control': 'no-store' };
+    if (path.basename(f) === 'index.html') { // version stamps so no browser or CDN copy of the scripts outlives a deploy
+      const v = Math.max(...['app.js', 'style.css', 'index.html'].map((n) => fs.statSync(path.join(WEB, n)).mtimeMs)).toString(36);
+      res.writeHead(200, hdr); return res.end(fs.readFileSync(f, 'utf8').replace('/app.js"', `/app.js?v=${v}"`).replace('/style.css"', `/style.css?v=${v}"`));
+    }
+    res.writeHead(200, hdr);
     fs.createReadStream(f).pipe(res);
   } catch (e) { console.error(key(req), e.message); json(res, 500, { error: 'server error' }); }
 }).listen(PORT, '127.0.0.1', () => { console.log('feriae on', PORT); tick(); });
