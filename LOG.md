@@ -30,3 +30,12 @@
 - TIMING explains most of it (analysis/timing.py): same DEX price read later vs Monday open (211 non-holiday cases): Sun 23:55 ET median 44% / pooled 34%; Mon 04:00 53/41; Mon 07:00 64/51; Mon 09:00 70/53; Mon 09:25 78/89; direction right 100% for gaps >= 200 bps at 09:00 and 09:25. Pooled 89% at 09:25 is close to Binance's 92%; median 78% remains below, unexplained (venue, sample or method).
 - Consequence: model gamma is calibrated to the Sunday-night price, so odds read in Monday premarket are conservative. Reconciliation now uses the snapshot the blob was taken from; blob only updates before Mon 00:30 ET (today's Dec 5 key still holds a Monday-premarket blob, labelled as such).
 - Infra: Cloudflare stretched max-age to 4 h on app.js (stale pages in browsers). Fixed with Cache-Control: no-store (passes through) and version-stamped asset URLs.
+
+## Dec 7 2026, step 2: 20th weekend (Dec 5-6) added, first live reconciliation
+- pegwatch read only via `sqlite3 .backup` on the VPS (integrity ok), copied to pegwatch-copy.db (to 15:25 UTC). 474,096 rows kept, 385 dropped. 235 weekend-symbol cases, 20 weekends. gamma 0.213 (se 0.096, was 0.247).
+- Tail (Monday gap 4%+): 25 of 29 right direction, pooled capture 30%, median 41%. All cases: median 41%, pooled 32%. Timing (non-holiday 223 cases): Sun 23:55 41/31, Mon 04:00 49/38, 07:00 63/52, 09:00 69/54, 09:25 77/88 (median/pooled).
+- Deployed: model.json (sha256 df2c5a0f0bb3), index.html counts 19->20, headline pooled % now computed from the model. pm2 delete + start + save. Live prices path (CoinGecko) answers after reload.
+- Reconciliation of the Dec 5 weekend. Kamino-side record (Monday-premarket snapshot, oracle read 59 min after the open): predicted median 0 / worst $1,968 / 1 position, 3 of 19 weekends with a crossing; actual $0 and 0 positions crossed. Prediction held.
+- Per-symbol, Sunday-night DEX price W vs Monday open M (pegwatch), model median expectation W*(1+0.213*weekend move):
+  AAPLx +75 bps miss, AMZNx +108, COINx +31, CRCLx +13, GOOGLx +138, METAx +304, MSFTx +29, MSTRx -338, NVDAx -608, QQQx -110, SPYx -117, TSLAx -1100 (miss = M vs expected, bps). Monday gap vs Friday close: TSLAx -1119, NVDAx -582, METAx +298, GOOGLx +210; weekend move was +23 / -17 bps for NVDAx / TSLAx, so the weekend price gave no warning on the two biggest moves. Kamino oracle after: TSLAx 365.30 vs pegwatch ref 365.02.
+- Note: the Kamino-side table above is from a Monday-premarket snapshot, so its weekend DEX prices differ from the Sunday-night W used in the pegwatch comparison.

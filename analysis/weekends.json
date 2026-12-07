@@ -285,6 +285,21 @@
   "resid_bps": -81.27600554785008
  },
  {
+  "sym": "AAPLx",
+  "weekend": "2026-12-05",
+  "F": 345.71,
+  "W": 346.73,
+  "M": 349.55,
+  "m_time": "Mon 12-07 09:30",
+  "holiday": false,
+  "late_min": 0,
+  "nticks": 576,
+  "fridge_ref_const": true,
+  "stale_bps": 111.07575713748652,
+  "wk_bps": 29.504497989645273,
+  "resid_bps": 81.33129524413806
+ },
+ {
   "sym": "AMZNx",
   "weekend": "2026-07-25",
   "F": 232.1,
@@ -568,6 +583,21 @@
   "stale_bps": 98.70620158087374,
   "wk_bps": 145.99079790790225,
   "resid_bps": -46.60421763518552
+ },
+ {
+  "sym": "AMZNx",
+  "weekend": "2026-12-05",
+  "F": 254.41,
+  "W": 254.079,
+  "M": 256.74,
+  "m_time": "Mon 12-07 09:30",
+  "holiday": false,
+  "late_min": 0,
+  "nticks": 576,
+  "fridge_ref_const": true,
+  "stale_bps": 91.58445029676665,
+  "wk_bps": -13.010494870484557,
+  "resid_bps": 104.73120564863603
  },
  {
   "sym": "COINx",
@@ -855,6 +885,21 @@
   "resid_bps": -175.14595496246898
  },
  {
+  "sym": "COINx",
+  "weekend": "2026-12-05",
+  "F": 91.32,
+  "W": 91.000021,
+  "M": 91.21,
+  "m_time": "Mon 12-07 09:30",
+  "holiday": false,
+  "late_min": 0,
+  "nticks": 576,
+  "fridge_ref_const": true,
+  "stale_bps": -12.045554095487798,
+  "wk_bps": -35.03931230836477,
+  "resid_bps": 23.07461005970346
+ },
+ {
   "sym": "CRCLx",
   "weekend": "2026-07-25",
   "F": 62.405,
@@ -1138,6 +1183,21 @@
   "stale_bps": -169.83420946219186,
   "wk_bps": 200.1617468661543,
   "resid_bps": -362.73538156590735
+ },
+ {
+  "sym": "CRCLx",
+  "weekend": "2026-12-05",
+  "F": 44.53,
+  "W": 44.8,
+  "M": 44.915,
+  "m_time": "Mon 12-07 09:30",
+  "holiday": false,
+  "late_min": 0,
+  "nticks": 576,
+  "fridge_ref_const": true,
+  "stale_bps": 86.45856725802759,
+  "wk_bps": 60.633280934201395,
+  "resid_bps": 25.66964285714235
  },
  {
   "sym": "GOOGLx",
@@ -1425,6 +1485,21 @@
   "resid_bps": 13.585984983910393
  },
  {
+  "sym": "GOOGLx",
+  "weekend": "2026-12-05",
+  "F": 285.22,
+  "W": 286.88,
+  "M": 291.2,
+  "m_time": "Mon 12-07 09:30",
+  "holiday": false,
+  "late_min": 0,
+  "nticks": 576,
+  "fridge_ref_const": true,
+  "stale_bps": 209.66271649954348,
+  "wk_bps": 58.20068718883631,
+  "resid_bps": 150.58561070830922
+ },
+ {
   "sym": "METAx",
   "weekend": "2026-07-25",
   "F": 595.18,
@@ -1708,6 +1783,21 @@
   "stale_bps": -50.000396828545625,
   "wk_bps": 101.82620496987926,
   "resid_bps": -150.29619270595873
+ },
+ {
+  "sym": "METAx",
+  "weekend": "2026-12-05",
+  "F": 625.79,
+  "W": 625.46,
+  "M": 644.415,
+  "m_time": "Mon 12-07 09:30",
+  "holiday": false,
+  "late_min": 0,
+  "nticks": 576,
+  "fridge_ref_const": true,
+  "stale_bps": 297.6238035123613,
+  "wk_bps": -5.273334505184746,
+  "resid_bps": 303.05695008473685
  },
  {
   "sym": "MSFTx",
@@ -1995,6 +2085,21 @@
   "resid_bps": -111.52714094067262
  },
  {
+  "sym": "MSFTx",
+  "weekend": "2026-12-05",
+  "F": 450.2,
+  "W": 452.62,
+  "M": 454.44,
+  "m_time": "Mon 12-07 09:30",
+  "holiday": false,
+  "late_min": 0,
+  "nticks": 576,
+  "fridge_ref_const": true,
+  "stale_bps": 94.18036428254118,
+  "wk_bps": 53.75388716126306,
+  "resid_bps": 40.21033096195392
+ },
+ {
   "sym": "MSTRx",
   "weekend": "2026-07-25",
   "F": 91.64,
@@ -2280,6 +2385,21 @@
   "resid_bps": -523.262839879154
  },
  {
+  "sym": "MSTRx",
+  "weekend": "2026-12-05",
+  "F": 64.05,
+  "W": 65.53,
+  "M": 63.63,
+  "m_time": "Mon 12-07 09:30",
+  "holiday": false,
+  "late_min": 0,
+  "nticks": 576,
+  "fridge_ref_const": true,
+  "stale_bps": -65.57377049180246,
+  "wk_bps": 231.06947697111747,
+  "resid_bps": -289.9435373111547
+ },
+ {
   "sym": "NVDAx",
   "weekend": "2026-08-29",
   "F": 217.545,
@@ -2488,6 +2608,21 @@
   "stale_bps": -42.80363830925782,
   "wk_bps": 73.56875334403324,
   "resid_bps": -115.52250697118626
+ },
+ {
+  "sym": "NVDAx",
+  "weekend": "2026-12-05",
+  "F": 136.52,
+  "W": 136.83,
+  "M": 128.57,
+  "m_time": "Mon 12-07 09:30",
+  "holiday": false,
+  "late_min": 0,
+  "nticks": 576,
+  "fridge_ref_const": true,
+  "stale_bps": -582.3322590096702,
+  "wk_bps": 22.70729563433882,
+  "resid_bps": -603.6687860849244
  },
  {
   "sym": "QQQx",
@@ -2775,6 +2910,21 @@
   "resid_bps": -58.10513540165263
  },
  {
+  "sym": "QQQx",
+  "weekend": "2026-12-05",
+  "F": 654.91,
+  "W": 653.15,
+  "M": 645.58,
+  "m_time": "Mon 12-07 09:30",
+  "holiday": false,
+  "late_min": 0,
+  "nticks": 576,
+  "fridge_ref_const": true,
+  "stale_bps": -142.46232306729055,
+  "wk_bps": -26.873921607548645,
+  "resid_bps": -115.89986986143997
+ },
+ {
   "sym": "SPYx",
   "weekend": "2026-07-25",
   "F": 738.29,
@@ -3060,6 +3210,21 @@
   "resid_bps": -92.72043098080607
  },
  {
+  "sym": "SPYx",
+  "weekend": "2026-12-05",
+  "F": 728.21,
+  "W": 731.94,
+  "M": 724.16,
+  "m_time": "Mon 12-07 09:30",
+  "holiday": false,
+  "late_min": 0,
+  "nticks": 576,
+  "fridge_ref_const": true,
+  "stale_bps": -55.6158251053962,
+  "wk_bps": 51.22148830694506,
+  "resid_bps": -106.29286553542782
+ },
+ {
   "sym": "TSLAx",
   "weekend": "2026-07-25",
   "F": 313.26,
@@ -3343,5 +3508,20 @@
   "stale_bps": 461.08205953338864,
   "wk_bps": 259.6540627514088,
   "resid_bps": 196.33020328948757
+ },
+ {
+  "sym": "TSLAx",
+  "weekend": "2026-12-05",
+  "F": 411.0,
+  "W": 410.31,
+  "M": 365.025,
+  "m_time": "Mon 12-07 09:30",
+  "holiday": false,
+  "late_min": 0,
+  "nticks": 576,
+  "fridge_ref_const": true,
+  "stale_bps": -1118.613138686132,
+  "wk_bps": -16.788321167883204,
+  "resid_bps": -1103.6777070995108
  }
 ]

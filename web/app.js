@@ -154,7 +154,7 @@ async function loadRecord() {
     const m = await api('/api/model'), t = m.tail400;
     el.innerHTML = `
     <div class="card"><b>How well the weekend price predicted Monday</b>
-      <p>Monday opens 4% or more from Friday's close: the weekend price pointed the right way ${t.dir_hit} of ${t.n} times, but covered only a third of the gap.</p>
+      <p>Monday opens 4% or more from Friday's close: the weekend price pointed the right way ${t.dir_hit} of ${t.n} times, but covered only ${Math.round(t.capture * 100)}% of the gap.</p>
       <p class="muted">The percentage is the weekend move (Friday close to Sunday-night DEX price) divided by the Monday gap (Friday close to Monday open), pooled over those ${t.n} cases (${Math.round(t.capture * 100)}%). So a borrower who watches the weekend price sees the direction, but not the size, of what Monday does.</p>
       </div>
     <div class="card"><b>By symbol</b><div class="scroll"><table><tr><th>xStock</th><th>Weekends</th><th>Median Friday-close gap</th><th>Median miss of weekend price</th><th>Captured</th><th>Direction right</th><th>Bad weekends</th></tr>

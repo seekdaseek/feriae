@@ -79,7 +79,7 @@ async function tableAndScen() {
 
 const routes = {
   'GET /api/health': async () => [200, { ok: true, snapAgeMin: store.lastSnap() ? round((Date.now() - store.lastSnap().ts) / 60000, 1) : null, marketClosed: marketClosed(), attribution: ATTRIBUTION }],
-  'GET /api/model': async () => [200, { ...model, scenarios: undefined, attribution: ATTRIBUTION, note: 'Odds pool all symbols with a per-symbol scale because per-symbol history is only ~19 weekends.' }],
+  'GET /api/model': async () => [200, { ...model, scenarios: undefined, attribution: ATTRIBUTION, note: 'Odds pool all symbols with a per-symbol scale because per-symbol history is only ~20 weekends.' }],
   'GET /api/weekend': async () => {
     if (!state || Date.now() - stateAt > 15 * 60_000) await refreshState(false);
     const key = weekendKey(Date.now() - 3 * 3600_000), open = mondayOpenUtc(key);
