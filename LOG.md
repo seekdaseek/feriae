@@ -61,3 +61,4 @@
 - Wording fixed after the first forced send (double parenthesis, "no repay needed, or no top-up needed"); the final logs are the second run.
 - Incident: the first deploy of this build was restarted by PM2 16 s after start: RSS peaked 578 MB while loading ~6,400 obligations for the first snapshot, over the 500 MB cap (pm2.log: "exceeds --max-memory-restart"). The health check caught it. Cap raised to 800 MB with --max-old-space-size=640 (host had 1.5 GB available); steady state about 170-210 MB; 0 restarts after.
 - describe() moved from server.js into lib/live.js so tools can import it without starting the server.
+- /stop from his chat at 15:57 UTC: reply sent (HTTP 200), subs table count 0 on the VPS. Proof appended in docs/proof/README.md.
