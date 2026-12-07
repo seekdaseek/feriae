@@ -22,7 +22,7 @@ test('alert text: amounts only above 0 odds unless always; never the full addres
   assert.ok(!r.includes(OB)); assert.ok(r.includes(short(OB)));
   const s = formatAlert('monday', dSafe, cal, OB, 'risk');
   assert.match(s, /0 of 20/); assert.ok(!/repay about/.test(s)); assert.match(s, /Nothing to do/);
-  assert.match(formatAlert('monday', dSafe, cal, OB, 'always'), /no repay needed/);
+  assert.match(formatAlert('monday', dSafe, cal, OB, 'always'), /Nothing to add/);
   assert.match(r, /Data by CoinGecko/);
 });
 

@@ -11,7 +11,7 @@ echo "== upload"
 rsync -a --exclude 'data/feriae.db*' --exclude 'data/tg-send.jsonl' --exclude node_modules server/ $HOST:/opt/feriae/server/
 rsync -a web/ $HOST:/opt/feriae/web/
 echo "== reload (delete + start + save)"
-ssh $HOST 'pm2 flush feriae >/dev/null 2>&1; pm2 delete feriae >/dev/null 2>&1 || true; pm2 start /opt/feriae/server/server.js --name feriae --node-args="--env-file=/opt/feriae/.env --disable-warning=ExperimentalWarning" --max-memory-restart 500M --cwd /opt/feriae >/dev/null && pm2 save >/dev/null'
+ssh $HOST 'pm2 flush feriae >/dev/null 2>&1; pm2 delete feriae >/dev/null 2>&1 || true; pm2 start /opt/feriae/server/server.js --name feriae --node-args="--env-file=/opt/feriae/.env --disable-warning=ExperimentalWarning --max-old-space-size=640" --max-memory-restart 800M --cwd /opt/feriae >/dev/null && pm2 save >/dev/null'
 echo "== health check"
 sleep 6
 ssh $HOST 'sh -s' <<'REMOTE'

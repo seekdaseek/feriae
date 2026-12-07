@@ -2,10 +2,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { loadMarket, allPositions, makeRpc, MARKETS } from './kamino.js';
 import { dexPrices } from './prices.js';
-import { scenarios, calibrated, aggregate, modelStatus, STABLES, realised } from './model.js';
+import { scenarios, calibrated, aggregate, modelStatus, STABLES, realised, health, liquidationOdds, solveRepay, solveTopUp } from './model.js';
 import { marketClosed, weekendKey, mondayOpenUtc } from './calendar.js';
 
 export const model = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, '..', 'data', 'model.json'), 'utf8'));
+const round = (x, d = 2) => (x == null || !isFinite(x) ? null : Number(x.toFixed(d)));
 export const ATTRIBUTION = 'Data by CoinGecko';
 
 /** Per-symbol price table: Kamino oracle vs live weekend DEX price (CoinGecko onchain). */
@@ -113,3 +114,21 @@ export function demoPosition(modelled) {
   const r2 = (x) => Number(x.toPrecision(2));
   return { deposits: [{ sym: m.deposits[0].sym, valueUsd: r2(m.deposits[0].valueUsd), liqThr: m.deposits[0].liqThr, units: r2(m.deposits[0].units) }], borrows: [{ sym: m.borrows[0].sym, valueUsd: r2(m.borrows[0].valueUsd), bf: m.borrows[0].bf, units: r2(m.borrows[0].units) }], sample: c.length };
 }
+
+export function describe(pos, table, scen, extra = {}) {
+  const st = modelStatus(pos, model);
+  const now = health(pos);
+  const f = {};
+  for (const a of [...pos.deposits, ...pos.borrows]) { const p = table[a.sym]; if (p?.dex) f[a.sym] = p.dex / p.oracle; }
+  const atWeekend = health(pos, f);
+  const untracked = [...pos.deposits, ...pos.borrows].filter((a) => !STABLES.has(a.sym) && !model.scale_bps[a.sym]).map((a) => ({ sym: a.sym, weekendPrice: table[a.sym]?.dex ?? null, note: 'no track record yet' }));
+  const out = { healthOracle: round(now, 3), healthWeekend: round(atWeekend, 3), debtUsd: round(pos.borrows.reduce((a, b) => a + b.valueUsd, 0)), collateralUsd: round(pos.deposits.reduce((a, b) => a + b.valueUsd, 0)), modelled: st.modelled && scen.length > 0, untracked, ...extra };
+  if (out.modelled && pos.borrows.length) {
+    const o = liquidationOdds(pos, scen);
+    out.odds = { p: round(o.p, 3), hit: o.hit, n: o.n, basis: `${o.hit} of ${o.n} historical weekends' outcomes would cross the liquidation threshold` };
+    out.repay = solveRepay(pos, scen, 0.9); out.topUp = solveTopUp(pos, scen, 0.9);
+    out.target = 'at least 90% of the historical outcomes stay above the liquidation threshold (health 1.0)';
+  }
+  return out;
+}
+

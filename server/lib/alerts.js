@@ -25,17 +25,21 @@ export const PRIVACY = `What feriae stores about you: your Telegram chat id, the
 /** pure: the alert text */
 export function formatAlert(kind, d, calibration, obligation, mode) {
   const title = { friday: 'Friday read', monday: 'Monday 07:00 ET read', status: 'Right now' }[kind];
-  const L = [`feriae · ${title}${calibration ? ` (${calibration.label})` : ''}`, `Position ${short(obligation)}`];
+  const L = [`feriae · ${title}${calibration ? ` · ${calibration.label}` : ''}`, `Position ${short(obligation)}`];
   if (d.healthOracle != null) L.push(`Health at Kamino's oracle: ${d.healthOracle}. At the weekend DEX price: ${d.healthWeekend}.`);
   if (d.odds) {
     L.push(`Odds: ${d.odds.hit} of ${d.odds.n} past weekends' outcomes would have liquidated this position at Monday's open.`);
     const want = d.odds.hit > 0 || mode === 'always';
     if (want && (d.repay || d.topUp)) {
-      const parts = [];
-      if (d.repay) parts.push(d.repay.usd > 0 ? `repay about ${usd(d.repay.usd)} of ${d.repay.sym}` : 'no repay needed');
-      if (d.topUp) parts.push(d.topUp.usd > 0 ? `add about ${usd(d.topUp.usd)} of ${d.topUp.sym}` : 'no top-up needed');
-      L.push(`For a 90% chance of surviving the replay: ${parts.join(', or ')}.`);
-      L.push('Build and simulate the transaction at feriae.ochinimus.app before you sign anything.');
+      const none = (!d.repay || d.repay.usd <= 0) && (!d.topUp || d.topUp.usd <= 0);
+      if (none) L.push('Nothing to add: this position already survives at least 90% of the replayed outcomes.');
+      else {
+        const parts = [];
+        if (d.repay) parts.push(d.repay.usd > 0 ? `repay about ${usd(d.repay.usd)} of ${d.repay.sym}` : 'no repay needed');
+        if (d.topUp) parts.push(d.topUp.usd > 0 ? `add about ${usd(d.topUp.usd)} of ${d.topUp.sym}` : 'no top-up needed');
+        L.push(`For a 90% chance of surviving the replay: ${parts.join(', or ')}.`);
+        L.push('Build and simulate the transaction at feriae.ochinimus.app before you sign anything.');
+      }
     } else if (!want) L.push('Nothing to do at these odds.');
   } else if (d.untracked?.length) L.push(`No probability: ${d.untracked.map((u) => u.sym).join(', ')} has no track record yet.`);
   else L.push('No borrow on this position, so nothing can be liquidated.');

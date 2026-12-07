@@ -4,7 +4,7 @@ import path from 'node:path';
 import { makeRpc } from './lib/kamino.js';
 import { createAlerts, telegram, poll } from './lib/alerts.js';
 import { obligationPosition } from './lib/kamino.js';
-import { loadAll, snapshot, reconcile, model, ATTRIBUTION, priceTable } from './lib/live.js';
+import { describe, loadAll, snapshot, reconcile, model, ATTRIBUTION, priceTable } from './lib/live.js';
 import { userPositions } from './lib/kamino.js';
 import { health, scenarios, calibrated, liquidationOdds, solveRepay, solveTopUp, modelStatus, STABLES } from './lib/model.js';
 import { buildAction } from './lib/tx.js';
@@ -64,23 +64,6 @@ const buckets = new Map();
 function limited(ip, cost = 1) { const now = Date.now(); const b = buckets.get(ip) ?? { t: now, n: 0 }; if (now - b.t > 60_000) { b.t = now; b.n = 0; } b.n += cost; buckets.set(ip, b); return b.n > 40; }
 const B58 = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
 const round = (x, d = 2) => (x == null || !isFinite(x) ? null : Number(x.toFixed(d)));
-
-export function describe(pos, table, scen, extra = {}) {
-  const st = modelStatus(pos, model);
-  const now = health(pos);
-  const f = {};
-  for (const a of [...pos.deposits, ...pos.borrows]) { const p = table[a.sym]; if (p?.dex) f[a.sym] = p.dex / p.oracle; }
-  const atWeekend = health(pos, f);
-  const untracked = [...pos.deposits, ...pos.borrows].filter((a) => !STABLES.has(a.sym) && !model.scale_bps[a.sym]).map((a) => ({ sym: a.sym, weekendPrice: table[a.sym]?.dex ?? null, note: 'no track record yet' }));
-  const out = { healthOracle: round(now, 3), healthWeekend: round(atWeekend, 3), debtUsd: round(pos.borrows.reduce((a, b) => a + b.valueUsd, 0)), collateralUsd: round(pos.deposits.reduce((a, b) => a + b.valueUsd, 0)), modelled: st.modelled && scen.length > 0, untracked, ...extra };
-  if (out.modelled && pos.borrows.length) {
-    const o = liquidationOdds(pos, scen);
-    out.odds = { p: round(o.p, 3), hit: o.hit, n: o.n, basis: `${o.hit} of ${o.n} historical weekends' outcomes would cross the liquidation threshold` };
-    out.repay = solveRepay(pos, scen, 0.9); out.topUp = solveTopUp(pos, scen, 0.9);
-    out.target = 'at least 90% of the historical outcomes stay above the liquidation threshold (health 1.0)';
-  }
-  return out;
-}
 
 async function tableAndScen() {
   const c = await ctxFresh();

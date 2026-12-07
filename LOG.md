@@ -55,3 +55,9 @@
 - scripts/deploy.sh: node --check, tests, upload, pm2 delete+start+save, health check (pm2 online with 0 restarts, /api/health, live CoinGecko prices on every tracked symbol, 4 calibrations, still 0 restarts after 20 s). It would have caught today's apostrophe crash.
 - analysis/pegfilter.py holds the bad-row rule; analysis/test_filter.py is the known-bad-row test (|dev| 50M bps, alpaca-cached, boundary at 2000). weekends.py output unchanged (474,096 kept, 385 dropped, 235 cases).
 - README, JUDGE_GUIDE, CHECKLIST, docs/VIDEO.md, three screenshots (taken Monday market open; retake on Dec 12-13). Not yet: the end-to-end Telegram test on his chat (needs his /start and an address).
+
+## Dec 7 2026: Telegram end-to-end
+- His chat: /start, obligation address (validated on chain, subscribed, mode later "always"), /status, /always. All 4 replies sent, Telegram HTTP 200. Forced Friday-style and Monday-style sends through the real runDue path (server/tools/force-send.mjs, pretend clock): both HTTP 200, calibration sun2355 then mon0700, 0 of 20 / 0 of 19 (live Monday prices). Markers reset afterwards. Logs in docs/proof/ (redacted).
+- Wording fixed after the first forced send (double parenthesis, "no repay needed, or no top-up needed"); the final logs are the second run.
+- Incident: the first deploy of this build was restarted by PM2 16 s after start: RSS peaked 578 MB while loading ~6,400 obligations for the first snapshot, over the 500 MB cap (pm2.log: "exceeds --max-memory-restart"). The health check caught it. Cap raised to 800 MB with --max-old-space-size=640 (host had 1.5 GB available); steady state about 170-210 MB; 0 restarts after.
+- describe() moved from server.js into lib/live.js so tools can import it without starting the server.
