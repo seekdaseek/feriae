@@ -59,7 +59,7 @@ Needs Node 22 or newer (uses `node:sqlite`) and a CoinGecko key.
 cd server
 npm ci --legacy-peer-deps      # the Orca dependency of klend-sdk needs the flag
 npm test                       # 20 tests, no network
-cp env.example.txt .env        # then fill COINGECKO_API_KEY (and TG_BOT_TOKEN for alerts)
+cp .env.example .env           # then fill COINGECKO_API_KEY (and TG_BOT_TOKEN for alerts)
 node --env-file=.env server.js # http://127.0.0.1:3047
 ```
 

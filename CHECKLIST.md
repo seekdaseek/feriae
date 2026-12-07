@@ -14,7 +14,7 @@ Lens: correct numbers and risk handled. Updated Dec 7 after the concept change (
 - [x] Control: the same DEX price read at four clock times against the same Monday open (analysis/timing.py), and active against stale Sunday-night prices (analysis/root_cause.py).
 - [x] Alerts: Telegram (@feriaebot), obligation checked on chain, stores chat id and address only, /stop deletes.
 - [x] Live out-of-sample: first reconciliation logged (Dec 5-6). [ ] Dec 12-13 aggregate running from Fri Dec 11 and reconciled at Monday Dec 14's open (to do).
-- [x] Runs from the README (`npm test`, `node --env-file=.env server.js`). Deploy script with a health check.
+- [x] Runs from the README (`npm test`, `node --env-file=.env server.js`). `server/.env.example` has no real keys. Deploy script with a health check.
 - [ ] Screenshots retaken on the Dec 12-13 weekend (current ones are from a Monday, market open).
 - [ ] Video recorded after the audit passes (docs/VIDEO.md).
 - [ ] Private repo until Dec 15; he submits Dec 15 before 23:59 UTC; liveness kept to Dec 22; post on submit day.
