@@ -19,8 +19,8 @@ Live: https://feriae.ochinimus.app. No number on the site is typed by hand: each
 ## Try the product (2 minutes)
 
 1. Open the site, tap "Show a typical borrower": a rounded median position from the public sample, health now vs at the weekend price, the odds with their sample size.
-2. Paste any Solana wallet that has a Kamino xStocks borrow, or tap "Connect wallet". The position cards show odds, and the repay or top-up amount when the odds are above 0.
-3. Tap a build button: the transaction is built by the Kamino SDK and simulated on mainnet; you see the result before anything is signed. Signing with a wallet has not been tested with a real signature.
+2. Paste any Solana wallet that has a Kamino xStocks borrow (the box shows it as first 4 + last 4 characters; the full address only goes in the request), or tap "Connect wallet". The position cards show odds, and the repay or top-up amount when the odds are above 0.
+3. Tap "Example position": a made-up position (labelled "Example, not a real account") whose health is about 1.005, so the odds are high and the repay and top-up buttons show non-zero amounts. Tap a build button: the transaction is built by the Kamino SDK and simulated on mainnet; you see the result before anything is signed. (The example has no wallet, so the window builds and simulates a real $0.50 USDC repay on one of our own test positions and says so; it needs EXAMPLE_SIM_OBLIGATION on the server.) On a real position the same window is for that position's amount. Signing with a wallet has not been tested with a real signature.
 4. This weekend tab: the aggregate and its coverage. Track record: the accuracy tables, the capture-by-time chart, the weekends that went wrong.
 5. Telegram: the Check tab has a "Get the Friday and Monday alert" line linking to https://t.me/feriaebot. Message @feriaebot a Kamino obligation address (not a wallet). `/status`, `/privacy`, `/stop`. Send logs from the end-to-end test are in `docs/proof/`.
 

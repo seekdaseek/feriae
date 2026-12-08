@@ -8,6 +8,7 @@ import { describe, loadAll, snapshot, reconcile, model, ATTRIBUTION, priceTable 
 import { userPositions } from './lib/kamino.js';
 import { health, scenarios, calibrated, liquidationOdds, solveRepay, solveTopUp, modelStatus, STABLES } from './lib/model.js';
 import { buildAction } from './lib/tx.js';
+import { EXAMPLE_POSITION, EXAMPLE_LABEL, EXAMPLE_SIM_USDC } from './lib/example.js';
 import { openStore } from './lib/store.js';
 import { marketClosed, weekendKey, mondayOpenUtc } from './lib/calendar.js';
 import { modelPrices } from './lib/live.js';
@@ -117,6 +118,32 @@ const routes = {
     const { table, scen, calibration } = await tableAndScen();
     // read-only: a typical borrower, no wallet behind it
     return [200, { ...describe(state.demo, table, scen, { demo: true }), deposits: state.demo.deposits, borrows: state.demo.borrows, sample: state.demo.sample, calibration, attribution: ATTRIBUTION }];
+  },
+  'POST /api/example': async () => {
+    // The example always assumes a flat weekend (weekend price = Kamino's price), so what it shows does not move with the live market.
+    const { table, calibration } = await tableAndScen();
+    const now = Date.now(), flat = { CRCLx: { dex: table.CRCLx.oracle, oracle: table.CRCLx.oracle } };
+    const scen = scenarios(calibrated(model, now, mondayOpenUtc(weekendKey(now))), flat);
+    return [200, { ...describe(EXAMPLE_POSITION, { ...table, CRCLx: { ...table.CRCLx, dex: table.CRCLx.oracle } }, scen, { example: true }), deposits: EXAMPLE_POSITION.deposits, borrows: EXAMPLE_POSITION.borrows, example: true, label: EXAMPLE_LABEL, calibration, attribution: ATTRIBUTION }];
+  },
+  // The example has no account, so a transaction for it cannot be simulated. To show the build step honestly this builds and
+  // simulates a real USDC repay of EXAMPLE_SIM_USDC on one of our own test positions (address in the server env, not in git).
+  // The response carries no transaction, so nothing in it can be signed.
+  'POST /api/example/build': async () => {
+    const ob = process.env.EXAMPLE_SIM_OBLIGATION;
+    if (!ob || !B58.test(ob)) return [200, { example: true, unavailable: true, label: EXAMPLE_LABEL }];
+    const { c } = await tableAndScen();
+    for (const ctx of Object.values(c)) {
+      let o = null;
+      try { o = await ctx.market.getObligationByAddress(ob); } catch { o = null; }
+      if (!o) continue;
+      const { tx, ...rest } = await buildAction(rpc, ctx, { owner: String(o.state.owner), obligationAddress: ob, action: 'repay', sym: 'USDC', units: EXAMPLE_SIM_USDC });
+      const own = String(o.state.owner);
+      const clean = (x) => String(x).split(ob).join('(our test position)').split(own).join('(our test wallet)');
+      const sim = { ok: rest.simulation.ok, err: rest.simulation.err == null ? null : clean(JSON.stringify(rest.simulation.err)), unitsConsumed: rest.simulation.unitsConsumed };
+      return [200, { bytes: rest.bytes, labels: rest.labels.map(clean), simulation: sim, example: true, label: EXAMPLE_LABEL, simUsdc: EXAMPLE_SIM_USDC }];
+    }
+    return [200, { example: true, unavailable: true, label: EXAMPLE_LABEL }];
   },
   'POST /api/build': async (req, url, body) => {
     const { owner, obligation, action, sym, usd } = body;

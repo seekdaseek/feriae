@@ -36,7 +36,7 @@ $('#connect').onclick = async () => {
     try {
       const { accounts } = await w.features['standard:connect'].connect();
       const account = accounts.find((a) => a.chains?.some((c) => c.startsWith('solana:'))) || accounts[0];
-      connected = { wallet: w, account }; $('#address').value = account.address; $('#who').textContent = w.name + ' connected'; $('#modal').hidden = true; runCheck(account.address);
+      connected = { wallet: w, account }; setAddr(account.address); $('#who').textContent = w.name + ' connected'; $('#modal').hidden = true; runCheck(account.address);
     } catch (e) { modal('<h3>Wallet did not connect</h3><p class="muted">' + esc(e.message || 'cancelled') + '</p>'); }
   };
   if (ws.length === 1) return pick(ws[0]);
@@ -45,20 +45,49 @@ $('#connect').onclick = async () => {
 };
 
 // ---------- Check
-$('#addr').onsubmit = (e) => { e.preventDefault(); runCheck($('#address').value.trim()); };
+// The address is shown as first 4 + ... + last 4 once it is pasted or checked; the full address only goes in the request.
+const mask = (a) => a.slice(0, 4) + '…' + a.slice(-4);
+const B58 = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
+let realAddr = null;
+const setAddr = (a) => { realAddr = a; $('#address').value = mask(a); };
+$('#address').addEventListener('paste', (e) => { const t = (e.clipboardData?.getData('text') || '').trim(); if (B58.test(t)) { e.preventDefault(); setAddr(t); } });
+$('#address').addEventListener('input', () => { if (realAddr && $('#address').value !== mask(realAddr)) realAddr = null; });
+$('#addr').onsubmit = (e) => { e.preventDefault(); const v = $('#address').value.trim(); runCheck(realAddr && v === mask(realAddr) ? realAddr : v); };
 $('#demo').onclick = async () => {
   $('#positions').innerHTML = '<p class="muted">Loading…</p>';
   try { const d = await api('/api/demo', { method: 'POST', body: '{}' }); window.__cal = d.calibration; $('#prices').innerHTML = ''; $('#positions').innerHTML = `<p class="muted">A typical borrower from the public sample (${d.sample} positions, rounded, no wallet behind it). Read only.</p>` + posCard({ ...d, market: 'xstocks' }, true); }
   catch (e) { $('#positions').innerHTML = `<p class="bad">${esc(e.message)}</p>`; }
 };
+$('#example').onclick = async () => {
+  $('#positions').innerHTML = '<p class="muted">Loading…</p>'; $('#prices').innerHTML = '';
+  try {
+    const d = await api('/api/example', { method: 'POST', body: '{}' });
+    window.__cal = d.calibration; window.__positions = [d]; window.__addr = null; window.__example = true;
+    $('#positions').innerHTML = '<p class="warn"><b>Example, not a real account.</b> A made-up position, shaped like a real Dec 5 position with the debt raised until health is about 1.005, to show what feriae does when the odds are high. Read only.</p>' + posCard(d, false, 0, true);
+    document.querySelectorAll('.build').forEach((b) => (b.onclick = () => buildExample(b.dataset.action, b.dataset.sym, +b.dataset.usd)));
+  } catch (e) { $('#positions').innerHTML = `<p class="bad">${esc(e.message)}</p>`; }
+};
+async function buildExample(action, sym, usdAmt) {
+  modal('<p class="muted">Building and simulating…</p>');
+  try {
+    const t = await api('/api/example/build', { method: 'POST', body: '{}' });
+    const head = `<h3>${action === 'repay' ? 'Repay' : 'Deposit'} ${usd(usdAmt)} of ${esc(sym)}</h3><p class="warn"><b>Example, not a real account.</b> Nothing here can be signed.</p>`;
+    if (t.unavailable) return modal(head + '<p class="muted">The simulation for the example is not set up on this server. For a real position this window builds the Kamino transaction and simulates it on mainnet.</p>');
+    const s = t.simulation;
+    modal(head + `<p class="muted">The example has no wallet, so its own transaction cannot be simulated. To show the same step for real, feriae built a Kamino USDC repay of $${t.simUsdc} on one of our own test positions and simulated it on mainnet:</p>
+      <ul>${t.labels.map((l) => `<li><code>${esc(l.replace(/\[[^\]]*\]/g, ''))}</code></li>`).join('')}</ul>
+      <p class="${s.ok ? 'ok' : 'bad'}">Simulation: ${s.ok ? 'succeeds' : 'fails: ' + esc(s.err)}${s.unitsConsumed ? ` (${s.unitsConsumed.toLocaleString()} compute units)` : ''}</p>
+      <p class="muted">${t.bytes} bytes. For your own position this window is the same, with your amount, and you can sign it in your wallet. We never hold keys or funds.</p>`);
+  } catch (e) { modal(`<h3>Could not build</h3><p class="bad">${esc(e.message)}</p>`); }
+}
 async function runCheck(addr) {
   $('#positions').innerHTML = '<p class="muted">Reading Kamino…</p>'; $('#prices').innerHTML = '';
   try {
     const d = await api('/api/check?address=' + encodeURIComponent(addr));
     window.__cal = d.calibration;
     $('#prices').innerHTML = priceStrip(d.prices, d.marketClosed);
-    window.__positions = d.positions; window.__addr = addr;
-    $('#positions').innerHTML = d.positions.length ? d.positions.map((p, i) => posCard(p, false, i)).join('') : '<div class="card">No Kamino xStocks borrowing found for this wallet.</div>';
+    window.__positions = d.positions; window.__addr = addr; window.__example = false; if (B58.test(addr)) setAddr(addr);
+    $('#positions').innerHTML = (B58.test(addr) ? `<p class="muted">Wallet ${esc(mask(addr))}</p>` : '') + (d.positions.length ? d.positions.map((p, i) => posCard(p, false, i)).join('') : '<div class="card">No Kamino xStocks borrowing found for this wallet.</div>');
     document.querySelectorAll('.build').forEach((b) => (b.onclick = () => build(+b.dataset.i, b.dataset.action, b.dataset.sym, +b.dataset.usd)));
   } catch (e) { $('#positions').innerHTML = `<p class="bad">${esc(e.message)}</p>`; }
 }
@@ -66,7 +95,7 @@ function priceStrip(prices, closed) {
   return `<div class="card"><div class="row" style="margin:0 0 6px"><b>${closed ? 'Weekend price vs Kamino oracle' : 'Market is open: DEX price vs Kamino oracle'}</b> ${ATTR}</div><div class="scroll"><table><tr><th>xStock</th><th>Kamino oracle</th><th>DEX now</th><th>Move</th><th>Record</th></tr>${prices.map((p) => `<tr><td>${esc(p.sym)}</td><td>${usd(p.oracle)}</td><td>${usd(p.weekendDex)}</td><td class="${Math.abs(p.weekendMoveBps) >= 100 ? 'warn' : ''}">${bps(p.weekendMoveBps)}</td><td>${p.tracked ? 'yes' : '<span class="muted">no track record yet</span>'}</td></tr>`).join('')}</table></div></div>`;
 }
 const hcls = (h) => (h == null ? '' : h < 1 ? 'bad' : h < 1.15 ? 'warn' : 'ok');
-function posCard(p, demo, i) {
+function posCard(p, demo, i, example) {
   const o = p.odds;
   const odds = o ? `<div class="odds ${o.p > 0.1 ? 'bad' : o.p > 0 ? 'warn' : 'ok'}">${o.hit} of ${o.n} past weekends' outcomes would have liquidated this position</div><div class="muted">Sample size: ${o.n} weekends. At the live weekend price, replaying how Monday's open differed from the weekend price.${window.__cal ? ` <b>Odds ${esc(window.__cal.label)}.</b>` : ''}</div>`
     : p.modelled === false ? `<div class="odds warn">No probability: ${p.untracked.map((u) => esc(u.sym)).join(', ') || 'asset'} has no track record yet</div>${p.untracked.map((u) => `<div class="muted">${esc(u.sym)} weekend price: ${usd(u.weekendPrice)}. No track record yet.</div>`).join('')}` : '';
@@ -75,7 +104,7 @@ function posCard(p, demo, i) {
       <button class="primary build" data-i="${i}" data-action="repay" data-sym="${esc(p.repay.sym)}" data-usd="${p.repay.usd.toFixed(2)}">Repay ${usd(p.repay.usd)} ${esc(p.repay.sym)}</button>
       <button class="ghost build" data-i="${i}" data-action="deposit" data-sym="${esc(p.topUp.sym)}" data-usd="${p.topUp.usd.toFixed(2)}">Add ${usd(p.topUp.usd)} of ${esc(p.topUp.sym)}</button></div>`
     : (o ? '<div class="ok" style="margin-top:8px">No repay or top-up needed to reach 90% survival.</div>' : '');
-  return `<div class="card"><div class="row" style="margin:0"><b>${esc(p.market === 'sentora' ? 'Sentora xStocks market' : 'xStocks market')}</b>${demo ? '<span class="pill">typical borrower</span>' : ''}</div>
+  return `<div class="card"><div class="row" style="margin:0"><b>${esc(p.market === 'sentora' ? 'Sentora xStocks market' : 'xStocks market')}</b>${demo ? '<span class="pill">typical borrower</span>' : ''}${example ? '<span class="pill warn">Example, not a real account</span>' : ''}</div>
   <div class="grid" style="margin-top:8px">
     <div class="stat"><b>${usd(p.collateralUsd)}</b><span>Collateral: ${(p.deposits || []).map((d) => esc(d.sym)).join(', ')}</span></div>
     <div class="stat"><b>${usd(p.debtUsd)}</b><span>Debt: ${(p.borrows || []).map((d) => esc(d.sym)).join(', ')}</span></div></div>

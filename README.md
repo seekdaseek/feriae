@@ -6,11 +6,11 @@ Kamino lets people borrow against tokenized stocks (xStocks) on Solana. Its orac
 
 It is odds from a replay, not a forecast. Monday's open can differ from the weekend price; this shows how often it did.
 
-| Check | This weekend | Track record |
-|---|---|---|
-| ![Check](docs/screenshots/check-typical-borrower.jpg) | ![This weekend](docs/screenshots/this-weekend.jpg) | ![Track record](docs/screenshots/track-record.jpg) |
+| Check (a real position, wallet masked) | Example position, build window | This weekend | Track record |
+|---|---|---|---|
+| ![Check](docs/screenshots/check-real-position-masked.jpg) | ![Example build](docs/screenshots/example-build.jpg) | ![This weekend](docs/screenshots/this-weekend.jpg) | ![Track record](docs/screenshots/track-record.jpg) |
 
-Screenshots were taken on Monday Dec 7 after the open (market open), so the weekend tab shows a quiet aggregate. They are retaken on the Dec 12-13 weekend.
+Screenshots were taken on Dec 8 from the live site, phone width. The market was open, so the weekend tab shows the live (quiet) aggregate and, below it, the Dec 5-6 reconciliation. The Example position is a made-up position, labelled on screen, used to show the repay and top-up when the odds are high.
 
 ## What the Dec 5-6 weekend showed
 
@@ -58,9 +58,11 @@ Needs Node 22 or newer (uses `node:sqlite`) and a CoinGecko key.
 ```
 cd server
 npm ci --legacy-peer-deps      # the Orca dependency of klend-sdk needs the flag
-npm test                       # 20 tests, no network
+npm test                       # 24 tests, no network
 cp .env.example .env           # then fill COINGECKO_API_KEY (and TG_BOT_TOKEN for alerts)
 node --env-file=.env server.js # http://127.0.0.1:3047
+# optional: EXAMPLE_SIM_OBLIGATION=<a Kamino obligation you own>. Only the "Example position" button's build window uses it
+# (a real $0.50 USDC repay is built and simulated on that obligation, never signed or sent). Without it the window says the simulation is not set up.
 ```
 
 The web app is static files in `web/` served by the same process. `scripts/deploy.sh` is the VPS deploy (syntax check, tests, upload, `pm2 delete` + `start` + `save`, then a health check that fails loudly).

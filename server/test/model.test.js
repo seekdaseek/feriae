@@ -124,3 +124,25 @@ test('hostile inputs: garbage DEX prices (0, NaN, negative, 10x the oracle) neve
   for (const d of [0, NaN, -5, 1000, 10, null]) assert.deepEqual(modelPrices(mk(d)), {}, String(d));
   assert.deepEqual(Object.keys(modelPrices(mk(94))), ['TSLAx']);
 });
+
+test('example position: hypothetical, health about 1.005, and it needs a non-zero repay and top-up for 90% at every time of read', async () => {
+  const { EXAMPLE_POSITION, EXAMPLE_LABEL } = await import('../lib/example.js');
+  const { calibrated } = await import('../lib/model.js');
+  assert.equal(EXAMPLE_LABEL, 'Example, not a real account');
+  const h = health(EXAMPLE_POSITION);
+  assert.ok(h > 1.003 && h < 1.008, `health ${h}`);
+  assert.equal(modelStatus(EXAMPLE_POSITION, model).modelled, true);
+  const open = Date.UTC(2026, 11, 14, 14, 30); // a Monday open
+  for (const minsBefore of [575, 330, 150, 5]) {
+    const view = calibrated(model, open - minsBefore * 60000, open);
+    const scen = scenarios(view, { CRCLx: { dex: 46, oracle: 46 } }); // flat weekend, as the example endpoint uses
+    const o = liquidationOdds(EXAMPLE_POSITION, scen);
+    assert.ok(o.hit / o.n > 0.1, `${view.calibration.id}: odds above one in ten, got ${o.hit}/${o.n}`);
+    const r = solveRepay(EXAMPLE_POSITION, scen), t = solveTopUp(EXAMPLE_POSITION, scen);
+    assert.ok(r.usd > 0 && r.usd < 1990, `${view.calibration.id} repay ${r.usd}`);
+    assert.ok(t.usd > 0, `${view.calibration.id} top-up ${t.usd}`);
+    const after = { ...EXAMPLE_POSITION, borrows: [{ ...EXAMPLE_POSITION.borrows[0], valueUsd: 1990 - r.usd }] };
+    const o2 = liquidationOdds(after, scen);
+    assert.ok(o2.hit / o2.n <= 0.1 + 1e-9, `${view.calibration.id} after repay ${o2.hit}/${o2.n}`);
+  }
+});

@@ -30,3 +30,4 @@ svg.spark{width:100%;height:60px}
 
 .logo{color:inherit;text-decoration:none}.sep{color:var(--mut)}.alertline{margin:8px 0;font-size:14px}.alertline a{color:#7cc4ff}
 .muted a,.fine a{color:#7cc4ff;text-decoration:underline}
+#modal code{word-break:break-all}
