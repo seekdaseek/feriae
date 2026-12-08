@@ -8,4 +8,4 @@ Rule: show real numbers from the live site, nothing mocked. Record on a phone-wi
 4. **1:05-1:35 This weekend.** The aggregate: typical weekend, worst weekend, N of 19, coverage and the named not-modelled assets. Say aggregates only, no wallet listed.
 5. **1:35-2:15 Track record, the honest part.** "Right direction 25 of 29, but the weekend price covered only 30% of the gap." Then the capture-by-time chart: 31, 38, 52, 88%. Say what the Binance 92% is and why ours differs (venue, sample, statistic). Show the worst weekends (TSLAx -1,119 bps on Dec 5).
 6. **2:15-2:35 Telegram.** Message @feriaebot an obligation address, show the confirmation and an alert; show /privacy and /stop.
-7. **2:35-3:00 Reconciliation and close.** Monday's reconciliation (predicted vs actual) from the live page; "Data by CoinGecko"; the URL.
+7. **2:35-3:00 Reconciliation and close.** Monday's reconciliation (predicted vs actual) from the live page; "Price data by CoinGecko"; the URL.

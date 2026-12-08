@@ -14,7 +14,7 @@ Live: https://feriae.ochinimus.app. No number on the site is typed by hand: each
 | Oracle price band and reserve refresh time | `/api/weekend` `prices[]` | `priceBand` is the heuristic band in the Kamino reserve config, read live; `reserveRefreshAgeSec` is the time since the reserve last refreshed its price. The page labels both. |
 | "What the Dec 5–6 weekend showed" (TSLAx −11.2%, NVDAx −5.8% after flat weekends) | `/api/model` `worst` rows for 2026-12-05 | `jq '.[]\|select(.weekend=="2026-12-05" and (.sym=="TSLAx" or .sym=="NVDAx"))\|{sym,wk_bps,stale_bps}' analysis/weekends.json`: wk −17 / +23 bps, gap −1,119 / −582 bps. |
 | Dec 5-6 reconciliation | `LOG.md` section "step 2" and `/api/weekend` `reconciliations` | Kamino-side: predicted worst $1,968 (1 position), actual $0. Per symbol: Sunday-night price vs Monday open in the log. |
-| Prices carry "Data by CoinGecko" | every price payload | Test "every price payload carries the CoinGecko attribution". |
+| Prices carry "Price data by CoinGecko" | every price payload | Test "every price payload carries the CoinGecko attribution". |
 
 ## Try the product (2 minutes)
 

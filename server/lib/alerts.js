@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import { weekendKey, mondayOpenUtc, marketClosed } from './calendar.js';
 
 const B58 = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
+const MAX_SUBS = 500; // keeps one scheduler pass bounded
 export const short = (a) => `${a.slice(0, 4)}…${a.slice(-4)}`;
 const usd = (x) => '$' + Math.round(x).toLocaleString('en-US');
 
@@ -18,7 +19,7 @@ Send me a Kamino obligation address (read-only, I only read it) and I message yo
 /stop    unsubscribe and delete what I stored
 /privacy what I store
 
-Monday's open can differ from the weekend price; this is how often it did, not a forecast. Data by CoinGecko. feriae.ochinimus.app`;
+Monday's open can differ from the weekend price; this is how often it did, not a forecast. Price data by CoinGecko. feriae.ochinimus.app`;
 
 export const PRIVACY = `What feriae stores about you: your Telegram chat id, the obligation address you sent, your alert mode (default or always), and two markers that say which weekend's Friday and Monday alerts were already sent. Nothing else: no name, username, wallet owner or message history. /stop deletes the row. Alerts are sent from feriae.ochinimus.app; the odds are described there.`;
 
@@ -43,7 +44,7 @@ export function formatAlert(kind, d, calibration, obligation, mode) {
     } else if (!want) L.push('Nothing to do at these odds.');
   } else if (d.untracked?.length) L.push(`No probability: ${d.untracked.map((u) => u.sym).join(', ')} has no track record yet.`);
   else L.push('No borrow on this position, so nothing can be liquidated.');
-  L.push('Data by CoinGecko.');
+  L.push('Price data by CoinGecko.');
   return L.join('\n');
 }
 
@@ -93,6 +94,7 @@ export function createAlerts({ store, tg, context, loadPos, describe, now = Date
       return send(chat, 'status', formatAlert('status', r.d, r.calibration, sub.obligation, sub.mode), { odds: r.d.odds ? `${r.d.odds.hit}/${r.d.odds.n}` : null, obligation: short(sub.obligation), calibration: r.calibration?.id });
     }
     if (B58.test(t)) {
+      if (!sub && store.subs().length >= MAX_SUBS) return send(chat, 'full', 'The alert list is full for now. Try again later.');
       const last = lastMsg.get(chat) || 0; lastMsg.set(chat, now());
       if (now() - last < 4000) return send(chat, 'rate', 'One address at a time, please wait a few seconds.');
       let r = null;

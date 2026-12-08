@@ -1,4 +1,4 @@
-// CoinGecko onchain (GeckoTerminal-based) token price for Solana mints. Data by CoinGecko.
+// CoinGecko onchain (GeckoTerminal-based) token price for Solana mints. Price data by CoinGecko.
 const BASE = 'https://pro-api.coingecko.com/api/v3';
 const cache = new Map();
 export async function dexPrices(mints, { key = process.env.COINGECKO_API_KEY, ttlMs = 60_000, fetchFn = fetch } = {}) {
@@ -13,9 +13,9 @@ export async function dexPrices(mints, { key = process.env.COINGECKO_API_KEY, tt
   const out = {};
   for (const m of mints) {
     const p = a.token_prices?.[m] ?? a.token_prices?.[m.toLowerCase()];
-    if (p != null) out[m] = { usd: Number(p), reserveUsd: Number(a.total_reserve_in_usd?.[m] ?? NaN), vol24h: Number(a.h24_volume_usd?.[m] ?? NaN) };
+    if (p != null && Number.isFinite(Number(p)) && Number(p) > 0) out[m] = { usd: Number(p), reserveUsd: Number(a.total_reserve_in_usd?.[m] ?? NaN), vol24h: Number(a.h24_volume_usd?.[m] ?? NaN) };
   }
-  const v = { at: Date.now(), prices: out, attribution: 'Data by CoinGecko' };
+  const v = { at: Date.now(), prices: out, attribution: 'Price data by CoinGecko' };
   cache.set(ck, v);
   return v;
 }

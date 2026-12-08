@@ -23,7 +23,7 @@ test('alert text: amounts only above 0 odds unless always; never the full addres
   const s = formatAlert('monday', dSafe, cal, OB, 'risk');
   assert.match(s, /0 of 20/); assert.ok(!/repay about/.test(s)); assert.match(s, /Nothing to do/);
   assert.match(formatAlert('monday', dSafe, cal, OB, 'always'), /Nothing to add/);
-  assert.match(r, /Data by CoinGecko/);
+  assert.match(r, /Price data by CoinGecko/);
 });
 
 test('an address that is not a live obligation is rejected and nothing is stored', async () => {
@@ -73,3 +73,13 @@ test('transport errors never carry the bot token', async () => {
 });
 
 test('privacy text names what is stored', () => { for (const w of ['chat id', 'obligation address', 'alert mode', '/stop']) assert.ok(PRIVACY.includes(w), w); });
+
+test('hostile: the alert list is capped at 500 and existing subscribers can still change settings', async () => {
+  const { a, store, sent } = mk({ t: FRI });
+  for (let i = 0; i < 500; i++) store.putSub(1000 + i, OB, 'risk', null, null);
+  await a.onMessage(9999, OB);
+  assert.match(sent.at(-1).text, /list is full/);
+  assert.equal(store.getSub(9999), undefined);
+  await a.onMessage(1000, '/always');
+  assert.match(sent.at(-1).text, /Every alert/);
+});

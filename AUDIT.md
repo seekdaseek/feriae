@@ -20,3 +20,43 @@ Deployed with scripts/deploy.sh: node --check, 20 tests pass, pm2 delete + start
 - F2 FIXED. Check tab, under the Check button row: "Get the Friday and Monday alert: message t.me/feriaebot a Kamino obligation address. It stores your chat id, that address and your alert setting; /stop deletes them." Link opens https://t.me/feriaebot in a new tab. Evidence: `curl` of the live HTML contains t.me/feriaebot; Chrome text extraction shows the line. JUDGE_GUIDE step 5 names the line and the link.
 - F3 FIXED. Header is now `<a class="logo">feriae</a> <span class="sep">·</span> <span class="tag">Monday's open, seen on the weekend</span>`. Evidence: the live header text extracts as "feriae · Monday's open, seen on the weekend Check This weekend Track record". No console errors on load.
 - Wording: the on-page alert line says "chat id, that address and your alert setting" (the earlier draft said only chat id and address; /privacy also lists the two sent markers).
+
+
+# RECHECK Dec 8 2026 (build chat, pro audit + rules). Repo at f5c293a plus the fixes below.
+
+## Audit table
+| # | Check | Result | Evidence |
+|---|---|---|---|
+| A1 | Fresh clone of origin main (f5c293a), install, tests | PASS | `git clone` + `npm ci --legacy-peer-deps`; server tests 20 pass, 0 fail; analysis/test_filter.py OK. After fixes: 23 pass, 0 fail. |
+| A2 | Live endpoints | PASS | /api/health ok, /api/model 20 weekends and 235 cases, /api/weekend 1,053 positions modelled of 1,475 (92.6%), POST /api/demo returns health 2.196 and 0 of 19. All carry the attribution. |
+| A3 | Wallets in public payloads | PASS | /api/weekend has 0 base58 32-44 character strings (regex validated on a known positive first); test "public aggregate payload contains no wallet-length base58 strings" passes. |
+| A4 | Telegram path | PASS | getMe ok for @feriaebot, no webhook set (long polling), 0 pending updates, 0 stored subscribers, pm2 online 0 restarts, RSS 218 MB. 17 hostile messages (100 kB text, RTL char, NUL, SQL, template string, mixed commands, null) through the real handler: no throw, no state written, no token text. |
+| A5 | Hostile check inputs | PASS | empty, 1 char, SQL, 10 kB, repeated param, script tag: all 400 {"error":"enter a Solana wallet address"}. Dead but valid address: 200 with an empty list. Bad JSON and a 3 MB body: 400. Proto-pollution body on /api/demo: no effect. Rate limit returns 429 (4 per window). |
+| F4 | /api/build hostile inputs returned 500 "server error" (sym "__proto__", action "withdraw", usd "1e999" or 1e30, a non-Kamino address) | FAIL, FIXED | Now 400 with a plain message each: bad asset or amount, action must be repay or deposit, not a Kamino obligation address. usd must be a finite number up to 10,000,000. Symbols checked with Object.hasOwn. Re-run on the live server after deploy: all six cases 400. |
+| F5 | Unknown /api/x path returned the HTML page with 200; /server/data/feriae.db returned 200 (the HTML, not the file) | FAIL, FIXED | Unknown /api/ paths now 404 JSON; any path with a file extension that does not exist is 404; static root check uses WEB + separator. /.env still returns the index page (no extension rule for dotfiles) and not the file: no leak. |
+| F6 | Weekend model with hostile positions: NaN, Infinity or negative values silently gave 0% odds | FAIL, FIXED | 11 position shapes x normal and bad prices run through health, odds, both solvers and aggregate: no throw, no non-finite output. modelStatus now marks non-finite or negative values as not modelled. New test. |
+| F7 | Garbage DEX price (0, NaN, negative, 10x oracle) could reach the scenarios | FAIL, FIXED | prices.js drops non-finite or non-positive prices; modelPrices drops any price more than 2x or under 0.5x the oracle. New test over 6 bad values. |
+| F8 | Telegram list unbounded (one scheduler pass reads every subscriber) | FAIL, FIXED | Capped at 500 subscribers; existing ones can still change settings. New test. |
+| A6 | Deploy and health after fixes | PASS | scripts/deploy.sh: node --check, 23 tests, HEALTH OK (online, 0 restarts after 20 s, 4 calibrations), public tunnel OK. |
+| A7 | Real wallet signature | PENDING | Untested. The page says "simulated before you sign"; the video script says "you sign in your own wallet". |
+| A8 | Dec 11-14 out-of-sample aggregate and reconciliation | PENDING | Scheduler window opens Fri Dec 11 20:00 UTC. |
+| A9 | Screenshots retaken Dec 12-13 | PENDING | Current three were taken with the market open and show the old attribution text. |
+
+## Rules table (live listing read from the Earn API on Dec 8: status OPEN, deadline 2026-12-15T23:59:59Z)
+| # | Rule from the listing | Result | Evidence |
+|---|---|---|---|
+| R1 | Built during the hackathon; an existing project needs a new, separate feature from 1 Dec, described in the README | PASS | First commit b8e2530 is Dec 7 12:43 +0200 (16 commits, all after Dec 6). README "Built during the hackathon" names pegwatch (running since Jul 20, not in the repo) as the one older piece. |
+| R2 | README with setup steps | PASS | README "Run it". |
+| R3 | .env.example with no real keys | PASS | server/.env.example (c53a95b) documents COINGECKO_API_KEY, SOLANA_RPC_URL, TG_BOT_TOKEN, PORT; no values. |
+| R4 | Short "How Coingecko API is used" section | PASS | README heading "How CoinGecko API is used" (endpoints named). |
+| R5 | "How Solana is used" section | PASS | README heading "How Solana is used". |
+| R6 | Two to four screenshots or GIFs | PASS | docs/screenshots: 3 jpg, embedded in README line 11. To be retaken Dec 12-13 (A9). |
+| R7 | Coingecko data attributed wherever shown, following the attribution guide | FAIL, FIXED | The guide (brand.coingecko.com/resources/attribution-guide) lists "Price data by Coingecko", "Data provided by Coingecko", "Powered by Coingecko API". We showed "Data by CoinGecko", not a listed phrase, and without a link. Now "Price data by CoinGecko" with a link to coingecko.com/en/api?utm_source=feriae&utm_medium=referral, in the footer of every tab and next to the prices; API payloads and Telegram alerts say "Price data by CoinGecko". Live page checked. The recorded proof logs in docs/proof keep the older text because they are real sends. No logo is used. |
+| R8 | Never commit API keys | PASS | The live CoinGecko key (27 characters), the Telegram token (46) and every file in history: 0 matches for the real values across `git log --all -p`; key-shaped regexes 0 (validated on known positives). .env, feriae.db and pegwatch-copy.db are gitignored. Only server/.env.example is tracked. |
+| R9 | No legal name | PASS | 0 hits for the legal name in the tree or in history. Authors and committers: only 290621456+seekdaseek@users.noreply.github.com. No gmail or proton address anywhere. |
+| R10 | Coingecko API data a core part of the product | PASS | Every price, odd and alert starts from the onchain token price endpoint. |
+| R11 | Uses Solana | PASS | klend SDK reads, mainnet simulation, Wallet Standard signing, Kamino program transactions. |
+| R12 | A link to the live app and a public repo | PENDING | Live app OK. The repo is private until Dec 15 by the brief; you make it public. |
+| R13 | Demo video up to 3 minutes | PENDING | docs/VOICEOVER.md is 2:35 spoken, not recorded. |
+| R14 | Fabricated results out | PASS | Every number on the page is read from the model or the chain; the weak results (30% capture, the Dec 5 misses) are shown. |
+| R15 | One project, one track | PASS | feriae is entered only in Trading. |

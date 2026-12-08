@@ -7,7 +7,7 @@ import { marketClosed, weekendKey, mondayOpenUtc } from './calendar.js';
 
 export const model = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, '..', 'data', 'model.json'), 'utf8'));
 const round = (x, d = 2) => (x == null || !isFinite(x) ? null : Number(x.toFixed(d)));
-export const ATTRIBUTION = 'Data by CoinGecko';
+export const ATTRIBUTION = 'Price data by CoinGecko';
 
 /** Per-symbol price table: Kamino oracle vs live weekend DEX price (CoinGecko onchain). */
 export async function priceTable(ctxs, opts = {}) {
@@ -30,7 +30,7 @@ export async function priceTable(ctxs, opts = {}) {
 /** priceMap for model.scenarios(): only symbols with history AND a live DEX price. */
 export function modelPrices(table) {
   const m = {};
-  for (const p of Object.values(table)) if (p.tracked && p.dex) m[p.sym] = { dex: p.dex, oracle: p.oracle };
+  for (const p of Object.values(table)) if (p.tracked && Number.isFinite(p.dex) && p.dex > 0 && p.dex / p.oracle > 0.5 && p.dex / p.oracle < 2) m[p.sym] = { dex: p.dex, oracle: p.oracle };
   return m;
 }
 

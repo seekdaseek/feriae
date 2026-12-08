@@ -32,7 +32,7 @@ The weekend price absorbs more of Monday's move as the open approaches, so the m
 
 All prices and pool depth come from CoinGecko's onchain API with an Analyst key on the pro host:
 
-- `GET /onchain/simple/networks/solana/token_price/{mints}?include_total_reserve_in_usd=true&include_24hr_vol=true` gives the live DEX price of every xStock (all xStock mints in one call, cached 60 s) and the pool reserve behind it. This is the weekend price used for health, odds, the aggregate and the alerts. "Data by CoinGecko" appears on every price and chart (a test checks the attribution is on every price payload).
+- `GET /onchain/simple/networks/solana/token_price/{mints}?include_total_reserve_in_usd=true&include_24hr_vol=true` gives the live DEX price of every xStock (all xStock mints in one call, cached 60 s) and the pool reserve behind it. This is the weekend price used for health, odds, the aggregate and the alerts. "Price data by CoinGecko" appears on every price and chart (a test checks the attribution is on every price payload).
 - `/rwas` (list, 1,912 entries including the tokenized-stock issuers) and `/rwas/{id}/tickers` were used to confirm the Solana xStock mints and the venues that trade them (Raydium CLMM, Orca, Meteora). Findings: `/rwas/{id}` carries no token list, and `/rwas/{id}/market_chart` is the tokenized price, not the stock's own close, so CoinGecko does not supply the Friday-close reference; that comes from our own collector (pegwatch, the stock price from Alpaca), see below.
 
 ## How Solana is used
@@ -96,4 +96,4 @@ feriae was started on Dec 7 2026 and everything in this repo (server, web app, m
 
 ## Attribution
 
-Data by CoinGecko. Built by seekdaseek.
+Price data by CoinGecko. Built by seekdaseek.

@@ -16,6 +16,7 @@ export function health(pos, f = {}) {
 export function modelStatus(pos, model) {
   const missing = new Set();
   for (const a of [...pos.deposits, ...pos.borrows]) {
+    if (!Number.isFinite(a.valueUsd) || a.valueUsd < 0) { missing.add(`${a.sym} (bad value)`); continue; }
     if (STABLES.has(a.sym)) continue;
     if (!model.scale_bps[a.sym]) missing.add(a.sym);
   }

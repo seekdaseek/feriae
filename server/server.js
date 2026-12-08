@@ -121,13 +121,24 @@ const routes = {
   'POST /api/build': async (req, url, body) => {
     const { owner, obligation, action, sym, usd } = body;
     if (!B58.test(owner || '') || !B58.test(obligation || '')) return [400, { error: 'bad address' }];
+    if (!['repay', 'deposit'].includes(action)) return [400, { error: 'action must be repay or deposit' }];
+    const amt = typeof usd === 'number' ? usd : NaN;
+    if (!Number.isFinite(amt) || !(amt > 0) || amt > 10_000_000) return [400, { error: 'bad asset or amount' }];
     const { c, table } = await tableAndScen();
-    const p = Object.values(c).map((x) => x.bySym[sym]).find(Boolean);
-    if (!p || !(usd > 0)) return [400, { error: 'bad asset or amount' }];
+    const p = typeof sym === 'string' ? Object.values(c).map((x) => (Object.hasOwn(x.bySym, sym) ? x.bySym[sym] : null)).find(Boolean) : null;
+    if (!p) return [400, { error: 'bad asset or amount' }];
     const ctx = Object.values(c).find((x) => Object.values(x.reserves).some((r) => r.address === p.address));
+    if (!ctx) return [400, { error: 'bad asset or amount' }];
     const price = table[sym]?.oracle ?? p.oracle;
-    const units = STABLES.has(sym) ? usd : usd / price;
-    return [200, await buildAction(rpc, ctx, { owner, obligationAddress: obligation, action, sym, units })];
+    const units = STABLES.has(sym) ? amt : amt / price;
+    try {
+      return [200, await buildAction(rpc, ctx, { owner, obligationAddress: obligation, action, sym, units })];
+    } catch (e) {
+      const m = String(e.message);
+      if (/doesn't belong to this program|invalid|not a valid/i.test(m)) return [400, { error: 'not a Kamino obligation address' }];
+      if (/obligation not found|not owned by this wallet|transaction too large|amount must be positive/.test(m)) return [400, { error: m }];
+      throw e;
+    }
   },
 };
 
@@ -146,9 +157,10 @@ http.createServer(async (req, res) => {
       const [code, obj] = await routes[key](req, url, body);
       return json(res, code, obj);
     }
-    if (req.method !== 'GET') return json(res, 404, { error: 'not found' });
+    if (req.method !== 'GET' || url.pathname.startsWith('/api/')) return json(res, 404, { error: 'not found' });
     let f = path.join(WEB, url.pathname === '/' ? 'index.html' : url.pathname);
-    if (!f.startsWith(WEB) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) f = path.join(WEB, 'index.html');
+    if (path.extname(url.pathname) && !(f.startsWith(WEB + path.sep) && fs.existsSync(f))) return json(res, 404, { error: 'not found' });
+    if (!f.startsWith(WEB + path.sep) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) f = path.join(WEB, 'index.html');
     const hdr = { 'content-type': MIME[path.extname(f)] || 'application/octet-stream', 'content-security-policy': CSP, 'x-content-type-options': 'nosniff', 'cache-control': 'no-store' };
     if (path.basename(f) === 'index.html') { // version stamps so no browser or CDN copy of the scripts outlives a deploy
       const v = Math.max(...['app.js', 'style.css', 'index.html'].map((n) => fs.statSync(path.join(WEB, n)).mtimeMs)).toString(36);

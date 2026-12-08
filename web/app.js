@@ -2,7 +2,7 @@ const $ = (s, el = document) => el.querySelector(s);
 const esc = (x) => String(x ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const usd = (x) => (x == null ? 'n/a' : '$' + Number(x).toLocaleString('en-US', { maximumFractionDigits: x < 100 ? 2 : 0 }));
 const bps = (x) => (x == null ? 'n/a' : (x > 0 ? '+' : '') + Math.round(x) + ' bps');
-const ATTR = '<span class="muted">Data by CoinGecko</span>';
+const ATTR = '<span class="muted">Price data by <a href="https://www.coingecko.com/en/api?utm_source=feriae&utm_medium=referral" target="_blank" rel="noopener">CoinGecko</a></span>';
 const api = async (p, opt) => { const r = await fetch(p, opt); const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || 'request failed'); return j; };
 
 // ---------- tabs

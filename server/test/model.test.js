@@ -79,7 +79,7 @@ test('aggregate: median <= worst, crossings counted per weekend; realised uses a
 test('every price payload carries the CoinGecko attribution', async () => {
   const fake = async () => ({ ok: true, json: async () => ({ data: { attributes: { token_prices: { MINT: '100' }, total_reserve_in_usd: { MINT: '5' }, h24_volume_usd: { MINT: '1' } } } }) });
   const r = await dexPrices(['MINT'], { key: 'k', ttlMs: 0, fetchFn: fake });
-  assert.equal(r.attribution, 'Data by CoinGecko');
+  assert.equal(r.attribution, 'Price data by CoinGecko');
   assert.equal(r.prices.MINT.usd, 100);
 });
 
@@ -109,4 +109,18 @@ test('time-of-read calibration picks the fit nearest to the read time', () => {
   assert.equal(at(60), 'm925');
   assert.equal(at(-30), 'm925');   // after the open
   assert.equal(_cal(model, open - 150 * 60000, open).gamma, 0.4);
+});
+
+test('hostile inputs: non-finite position values are not modelled (no silent 0% odds)', () => {
+  const bad = { deposits: [{ sym: 'TSLAx', valueUsd: NaN, liqThr: 0.65 }], borrows: [{ sym: 'USDC', valueUsd: 500, bf: 1 }] };
+  assert.equal(modelStatus(bad, model).modelled, false);
+  const neg = { deposits: [{ sym: 'TSLAx', valueUsd: 1000, liqThr: 0.65 }], borrows: [{ sym: 'USDC', valueUsd: -500, bf: 1 }] };
+  assert.equal(modelStatus(neg, model).modelled, false);
+});
+
+test('hostile inputs: garbage DEX prices (0, NaN, negative, 10x the oracle) never reach the scenarios', async () => {
+  const { modelPrices } = await import('../lib/live.js');
+  const mk = (dex) => ({ TSLAx: { sym: 'TSLAx', tracked: true, dex, oracle: 100 } });
+  for (const d of [0, NaN, -5, 1000, 10, null]) assert.deepEqual(modelPrices(mk(d)), {}, String(d));
+  assert.deepEqual(Object.keys(modelPrices(mk(94))), ['TSLAx']);
 });
