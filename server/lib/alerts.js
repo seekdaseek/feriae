@@ -19,7 +19,7 @@ Send me a Kamino obligation address (read-only, I only read it) and I message yo
 /stop    unsubscribe and delete what I stored
 /privacy what I store
 
-Monday's open can differ from the weekend price; this is how often it did, not a forecast. Price data by CoinGecko. feriae.ochinimus.app`;
+Monday's open can differ from the weekend price; this is how often it did, not a forecast. Price data by CoinGecko (https://www.coingecko.com). feriae.ochinimus.app`;
 
 export const PRIVACY = `What feriae stores about you: your Telegram chat id, the obligation address you sent, your alert mode (default or always), and two markers that say which weekend's Friday and Monday alerts were already sent. Nothing else: no name, username, wallet owner or message history. /stop deletes the row. Alerts are sent from feriae.ochinimus.app; the odds are described there.`;
 
@@ -44,7 +44,7 @@ export function formatAlert(kind, d, calibration, obligation, mode) {
     } else if (!want) L.push('Nothing to do at these odds.');
   } else if (d.untracked?.length) L.push(`No probability: ${d.untracked.map((u) => u.sym).join(', ')} has no track record yet.`);
   else L.push('No borrow on this position, so nothing can be liquidated.');
-  L.push('Price data by CoinGecko.');
+  L.push('Price data by CoinGecko https://www.coingecko.com');
   return L.join('\n');
 }
 
